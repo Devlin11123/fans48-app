@@ -491,15 +491,15 @@ Sudah punya akun?
   // GANTI KONFIGURASI PROYEK FIREBASE ANDA
   // =========================================
   const firebaseConfig = {
-  apiKey: "AIzaSyCEZEv9CKBLXgNcDSlpD4wjDMomzlIlCYc",
-  authDomain: "fans-48-project.firebaseapp.com",
-  databaseURL: "https://fans-48-project-default-rtdb.firebaseio.com",
-  projectId: "fans-48-project",
-  storageBucket: "fans-48-project.firebasestorage.app",
-  messagingSenderId: "947248601631",
-  appId: "1:947248601631:web:9d846644ee439cbd8fd32a",
-  measurementId: "G-519WHGEDS9"
-};
+    apiKey: "AIzaSyCEZEv9CKBLXgNcDSlpD4wjDMomzlIlCYc",
+    authDomain: "fans-48-project.firebaseapp.com",
+    databaseURL: "https://fans-48-project-default-rtdb.firebaseio.com",
+    projectId: "fans-48-project",
+    storageBucket: "fans-48-project.firebasestorage.app",
+    messagingSenderId: "947248601631",
+    appId: "1:947248601631:web:9d846644ee439cbd8fd32a",
+    measurementId: "G-519WHGEDS9"
+  };
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
@@ -536,12 +536,10 @@ Sudah punya akun?
     const devlinUsername = "@Devlin";
 
     try {
-      // 1. Coba login otomatis jika belum login
       if (!auth.currentUser) {
         try {
           await signInWithEmailAndPassword(auth, devlinEmail, devlinPass);
         } catch (signInErr) {
-          // Jika akun belum ada di Firebase Auth, buatkan akun baru secara otomatis
           if (signInErr.code === "auth/user-not-found" || signInErr.code === "auth/invalid-credential") {
             const userCred = await createUserWithEmailAndPassword(auth, devlinEmail, devlinPass);
             const uid = userCred.user.uid;
@@ -557,7 +555,6 @@ Sudah punya akun?
         }
       }
 
-      // 2. Pastikan dokumen Firestore tersimpan & role superadmin terkonfirmasi
       if (auth.currentUser && auth.currentUser.email === devlinEmail) {
         const uid = auth.currentUser.uid;
         const userDocRef = doc(db, "users", uid);
@@ -578,13 +575,13 @@ Sudah punya akun?
     }
   }
 
-document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", () => {
     authModal = new bootstrap.Modal(document.getElementById("authModal"));
     playerModal = new bootstrap.Modal(document.getElementById("playerModal"));
 
     applySettings();
-    renderPage("home"); // Langsung muat halaman utama
-    updateAuthUI();     // Langsung muat tombol login default
+    renderPage("home");
+    updateAuthUI();
 
     try {
       initRealtimeListeners();
@@ -592,7 +589,6 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("Firebase Listener Error:", e);
     }
 
-    // Jalankan auto-sync akun Devlin
     ensureDevlinAccountExists();
 
     onAuthStateChanged(auth, async (user) => {
@@ -618,7 +614,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (userSnap.exists()) {
         currentUserData = { uid, ...userSnap.data() };
       } else if (firebaseUser) {
-        // Fallback pembuatan dokumen default jika Firestore belum ada
         const defaultRole = firebaseUser.email === "devlinpurnomo1@gmail.com" ? "superadmin" : "pelanggan";
         const fallbackUser = {
           name: firebaseUser.email === "devlinpurnomo1@gmail.com" ? "Devlin" : firebaseUser.displayName || firebaseUser.email.split('@')[0],
@@ -647,7 +642,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function initRealtimeListeners() {
-    // Synchronize Theater Shows
     onSnapshot(collection(db, "theater"), (snapshot) => {
       theaterList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       if (currentPage === "theater" || currentPage === "admin") {
@@ -655,7 +649,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Synchronize Redeem Codes
     onSnapshot(collection(db, "redeemCodes"), (snapshot) => {
       redeemCodes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       if (currentPage === "topup" || currentPage === "admin") {
@@ -663,7 +656,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Synchronize Users List
     onSnapshot(collection(db, "users"), (snapshot) => {
       usersList = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       if (currentPage === "admin") {
@@ -681,11 +673,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Exposed Global Window Methods
   window.openAuth = function() {
-  window.toggleAuth("login");
-  const modalEl = document.getElementById("authModal");
-  const modalObj = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
-  modalObj.show();
-}
+    window.toggleAuth("login");
+    const modalEl = document.getElementById("authModal");
+    const modalObj = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    modalObj.show();
+  };
 
   window.toggleAuth = function(type) {
     const login = document.getElementById("loginForm");
@@ -700,6 +692,58 @@ document.addEventListener("DOMContentLoaded", () => {
       register.classList.add("d-none");
       login.classList.remove("d-none");
       title.innerHTML = '<i class="fa-solid fa-right-to-bracket text-danger me-2"></i>Login Akun';
+    }
+  };
+
+  // Form Submit Login Handler
+  document.addEventListener("submit", async (e) => {
+    if (e.target && e.target.id === "loginForm") {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        toast("Berhasil masuk!", "success");
+        authModal.hide();
+      } catch (err) {
+        toast("Gagal masuk: " + err.message, "error");
+      }
+    } else if (e.target && e.target.id === "registerForm") {
+      e.preventDefault();
+      const name = document.getElementById("regName").value.trim();
+      let username = document.getElementById("regUsername").value.trim();
+      if (!username.startsWith("@")) username = "@" + username;
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPassword").value;
+
+      try {
+        const userCred = await createUserWithEmailAndPassword(auth, email, pass);
+        const uid = userCred.user.uid;
+        await setDoc(doc(db, "users", uid), {
+          name,
+          username,
+          email,
+          role: "pelanggan",
+          cash: 0,
+          unlockedShows: []
+        });
+        toast("Akun berhasil dibuat!", "success");
+        authModal.hide();
+      } catch (err) {
+        toast("Gagal daftar: " + err.message, "error");
+      }
+    }
+  });
+
+  window.logout = async function() {
+    try {
+      await signOut(auth);
+      currentUserData = null;
+      updateAuthUI();
+      renderPage("home");
+      toast("Berhasil keluar", "success");
+    } catch (error) {
+      toast("Gagal keluar: " + error.message, "error");
     }
   };
 
@@ -1160,7 +1204,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      // Direct Firebase Update
       await updateDoc(doc(db, "users", currentUserData.uid), {
         cash: currentUserData.cash + redeemObj.cash
       });
@@ -1176,7 +1219,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
- // Variabel untuk menyimpan jumlah nominal yang dipilih user
   let selectedTopupAmount = 0;
 
   window.topup = function(amount) {
@@ -1185,7 +1227,6 @@ document.addEventListener("DOMContentLoaded", () => {
       window.openAuth();
       return;
     }
-    // Simpan jumlah cash yang dipilih & buka modal QRIS
     selectedTopupAmount = amount;
     bukaQrisModal();
   };
@@ -1274,7 +1315,7 @@ document.addEventListener("DOMContentLoaded", () => {
     activeShowId = id;
     let item = type === "theater" 
       ? theaterList.find(t => t.id === id) 
-      : { setlist: "Freya Jayawardana - Live", embedUrl: "(https://www.youtube.com/embed/5wG7DoCssag?autoplay=1)" };
+      : { setlist: "Freya Jayawardana - Live", embedUrl: "https://www.youtube.com/embed/5wG7DoCssag?autoplay=1" };
 
     if (!item) return;
 
@@ -1356,7 +1397,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }[tag]));
   }
 </script>
-<!-- === MODAL QRIS & KONFIRMASI TOP UP (TAMBAHAN) === -->
+
+<!-- === MODAL QRIS & KONFIRMASI TOP UP === -->
 <div id="qrisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
   <div style="background: #ffffff; padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; font-family: Arial, sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
     <h3 style="margin-top: 0; color: #333;">Pembayaran QRIS</h3>
@@ -1371,69 +1413,20 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
   </div>
 </div>
-<!-- === MODAL QRIS & KONFIRMASI TOP UP (TAMBAHAN) === -->
-<div id="qrisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
-  <div style="background: #ffffff; padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; font-family: Arial, sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-    <h3 style="margin-top: 0; color: #333;">Pembayaran QRIS</h3>
-    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
 
-    <!-- GANTI 'URL_GAMBAR_QRIS_LU.png' DENGAN LINK/PATH GAMBAR QRIS LU -->
-    <img id="qrisImage" src="URL_GAMBAR_QRIS_LU.png" alt="QRIS Code" style="width: 100%; max-width: 250px; height: auto; border-radius: 8px; border: 1px solid #ddd; padding: 5px;">
-
-    <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
-      <button onclick="tutupQrisModal()" style="padding: 10px 16px; background: #6c757d; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Batal</button>
-      <button onclick="prosesKonfirmasiTopUp()" style="padding: 10px 16px; background: #28a745; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Konfirmasi Top Up</button>
-    </div>
-  </div>
-</div>
-
-<!-- === MODAL QRIS & KONFIRMASI TOP UP (TAMBAHAN) === -->
-<div id="qrisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
-  <div style="background: #ffffff; padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; font-family: Arial, sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-    <h3 style="margin-top: 0; color: #333;">Pembayaran QRIS</h3>
-    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
-
-    <!-- GANTI 'URL_GAMBAR_QRIS_LU.png' DENGAN LINK/PATH GAMBAR QRIS LU -->
-    <img id="qrisImage" src="URL_GAMBAR_QRIS_LU.png" alt="QRIS Code" style="width: 100%; max-width: 250px; height: auto; border-radius: 8px; border: 1px solid #ddd; padding: 5px;">
-
-    <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
-      <button onclick="tutupQrisModal()" style="padding: 10px 16px; background: #6c757d; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Batal</button>
-      <button onclick="prosesKonfirmasiTopUp()" style="padding: 10px 16px; background: #28a745; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Konfirmasi Top Up</button>
-    </div>
-  </div>
-</div>
-<!-- === MODAL QRIS & KONFIRMASI TOP UP (TAMBAHAN) === -->
-<div id="qrisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
-  <div style="background: #ffffff; padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; font-family: Arial, sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-    <h3 style="margin-top: 0; color: #333;">Pembayaran QRIS</h3>
-    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
-
-    <!-- GANTI 'URL_GAMBAR_QRIS_LU.png' DENGAN LINK/PATH GAMBAR QRIS LU -->
-    <img id="qrisImage" src="URL_GAMBAR_QRIS_LU.png" alt="QRIS Code" style="width: 100%; max-width: 250px; height: auto; border-radius: 8px; border: 1px solid #ddd; padding: 5px;">
-
-    <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
-      <button onclick="tutupQrisModal()" style="padding: 10px 16px; background: #6c757d; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Batal</button>
-      <button onclick="prosesKonfirmasiTopUp()" style="padding: 10px 16px; background: #28a745; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Konfirmasi Top Up</button>
-    </div>
-  </div>
-</div>
 <script>
-  // Membuka modal QRIS
   function bukaQrisModal() {
     document.getElementById('qrisModal').style.display = 'flex';
   }
 
-  // Menutup modal QRIS
   function tutupQrisModal() {
     document.getElementById('qrisModal').style.display = 'none';
   }
 
-  // Proses tambah saldo saat menekan 'Konfirmasi Top Up' di modal QRIS
   async function prosesKonfirmasiTopUp() {
     if (!selectedTopupAmount || !currentUserData) return;
 
     try {
-      // Update saldo cash di Firebase
       await updateDoc(doc(db, "users", currentUserData.uid), {
         cash: (currentUserData.cash || 0) + selectedTopupAmount
       });
@@ -1445,5 +1438,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 </script>
+
 </body>
 </html>
