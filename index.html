@@ -695,7 +695,7 @@ Sudah punya akun?
     }
   };
 
-  // Form Submit Login Handler
+  // Form Submit Login/Register Handler
   document.addEventListener("submit", async (e) => {
     if (e.target && e.target.id === "loginForm") {
       e.preventDefault();
@@ -935,7 +935,7 @@ Sudah punya akun?
         unlockedShows: arrayUnion(id)
       });
 
-      toast("Show berhasil dibuka!", "success");
+      toast("Show berhasil dibuka! Mengarahkan ke link admin...", "success");
       window.openPlayer(id, "theater");
     } catch (error) {
       toast("Gagal memproses transaksi: " + error.message, "error");
@@ -961,7 +961,7 @@ Sudah punya akun?
             <option value="replay">REPLAY</option>
           </select>
         </div>
-        <div class="col-md-3"><input id="newEmbedUrl" class="form-control" placeholder="Embed URL YouTube"></div>
+        <div class="col-md-3"><input id="newEmbedUrl" class="form-control" placeholder="Embed URL YouTube / Link"></div>
         <div class="col-md-1"><button class="btn btn-danger w-100 fw-bold" onclick="window.createShow()">Simpan</button></div>
       </div>
     </div>
@@ -1311,6 +1311,20 @@ Sudah punya akun?
     document.documentElement.style.setProperty("--text-color", settings.fontColor);
   }
 
+  // Fungsi helper otomatis format link YouTube agar bisa tampil di iframe Player
+  function formatEmbedUrl(url) {
+    if (!url) return "";
+    // Jika link YouTube biasa (watch?v=) atau youtu.be, ubah ke embed format
+    if (url.includes("watch?v=")) {
+      const videoId = url.split("watch?v=")[1].split("&")[0];
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    } else if (url.includes("youtu.be/")) {
+      const videoId = url.split("youtu.be/")[1].split("?")[0];
+      return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+    }
+    return url;
+  }
+
   window.openPlayer = function(id, type) {
     activeShowId = id;
     let item = type === "theater" 
@@ -1320,7 +1334,8 @@ Sudah punya akun?
     if (!item) return;
 
     document.getElementById("playerTitle").innerText = item.setlist;
-    document.getElementById("streamIframe").src = item.embedUrl;
+    // Menggunakan link yang diatur admin (dikonversi otomatis jika link YouTube biasa)
+    document.getElementById("streamIframe").src = formatEmbedUrl(item.embedUrl);
 
     listenLiveChat(id);
     playerModal.show();
