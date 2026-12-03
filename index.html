@@ -703,12 +703,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-      renderPage("home");
-    } catch (error) {
-      toast("Gagal keluar: " + error.message, "error");
-    }
-  };
-
   function updateAuthUI() {
     const area = document.getElementById("userArea");
     const adminNav = document.getElementById("nav-admin-item");
