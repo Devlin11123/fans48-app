@@ -27,13 +27,20 @@ body {
     font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
     transition:.3s;
 }
-
+    
+/* Perbaikan warna teks deskripsi agar jelas terbaca di Dark Mode */
+body:not(.light-mode) .text-muted, 
+body:not(.light-mode) p.text-muted, 
+body:not(.light-mode) small.text-muted {
+    color: #b0b8c4 !important;
+}
+    
 body.light-mode {
     --dark-bg:#f3f4f6;
     --card-bg:#ffffff;
     --card-border:#d9dce3;
     --text-color:#171717;
-    --muted-color:#626975;
+    --muted-color:#555b66;
 }
 
 body.light-mode .navbar {
@@ -57,6 +64,10 @@ body.light-mode label,
 body.light-mode th,
 body.light-mode td {
     color:var(--text-color)!important;
+}
+
+body.light-mode .text-muted {
+    color: var(--muted-color)!important;
 }
 
 body.light-mode .form-control,
@@ -408,7 +419,7 @@ Login Akun
 <button type="submit" class="btn btn-danger w-100 fw-bold">Masuk</button>
 
 <div class="text-center mt-3">
-<small>
+<small class="text-muted">
 Belum punya akun?
 <a href="#" onclick="window.toggleAuth('register')" class="text-warning fw-bold">Daftar sekarang</a>
 </small>
@@ -440,7 +451,7 @@ Belum punya akun?
 <button type="submit" class="btn btn-warning text-dark w-100 fw-bold">Buat Akun</button>
 
 <div class="text-center mt-3">
-<small>
+<small class="text-muted">
 Sudah punya akun?
 <a href="#" onclick="window.toggleAuth('login')" class="text-danger fw-bold">Login</a>
 </small>
@@ -473,7 +484,7 @@ Sudah punya akun?
 </div>
 
 <div class="col-lg-4">
-<div class="p-2 bg-dark border-bottom">
+<div class="p-2 bg-dark border-bottom text-white">
 <i class="fa-solid fa-comments text-danger me-2"></i>Live Chat
 </div>
 
@@ -546,6 +557,7 @@ Sudah punya akun?
   let currentPage = "home";
   let activeChatUnsubscribe = null;
   let activeShowId = null;
+  let activeMemberFilter = "All";
 
   let settings = JSON.parse(localStorage.getItem("fans48_settings")) || {
     theme: "dark",
@@ -553,8 +565,71 @@ Sudah punya akun?
   };
 
   const members = [
-    { stageName: "Freya", fullName: "Freyana Jayawardana", team: "New Era", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Freya" },
-    { stageName: "Christy", fullName: "Angelina Christy", team: "New Era", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Christy" }
+    // --- TEAM DREAM ---
+    { stageName: "Adeline", fullName: "Adeline Wijaya", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Adeline" },
+    { stageName: "Olla", fullName: "Febriola Sinambela", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Olla" },
+    { stageName: "Freya", fullName: "Freya Jayawardana", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Freya" },
+    { stageName: "Ella", fullName: "Gabriela Abigail", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Ella" },
+    { stageName: "Gita", fullName: "Gita Sekar Andarini", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Gita" },
+    { stageName: "Greesel", fullName: "Greesella Adhalia", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Greesel" },
+    { stageName: "Helisma", fullName: "Helisma Putri", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Helisma" },
+    { stageName: "Jesslyn", fullName: "Jesslyn Elly", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Jesslyn" },
+    { stageName: "Marsha", fullName: "Marsha Lenathea", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Marsha" },
+    { stageName: "Nina", fullName: "Nina Tutachia", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Nina" },
+    { stageName: "Oline", fullName: "Oline Manuel", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Oline" },
+    { stageName: "Ais", fullName: "Shabilqis Naila", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Shabilqis" },
+
+    // --- TEAM PASSION ---
+    { stageName: "Abigail", fullName: "Abigail Rachel", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Abigail" },
+    { stageName: "Christy", fullName: "Angelina Christy", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Christy" },
+    { stageName: "Catherina", fullName: "Catherina Vallencia", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Catherina" },
+    { stageName: "Cornelia", fullName: "Cornelia Vanisa", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Cornelia" },
+    { stageName: "Dena", fullName: "Dena Natalia", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Dena" },
+    { stageName: "Desy", fullName: "Desy Natalia", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Desy" },
+    { stageName: "Feni", fullName: "Feni Fitriyanti", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Feni" },
+    { stageName: "Jessica", fullName: "Jessica Chandra", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Jessica" },
+    { stageName: "Kathrina", fullName: "Kathrina Irene", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Kathrina" },
+    { stageName: "Lulu", fullName: "Lulu Salsabila", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Lulu" },
+    { stageName: "Michelle L.", fullName: "Michelle Levia", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Michelle+L" },
+    { stageName: "Mutiara", fullName: "Mutiara Azzahra", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Mutiara" },
+    { stageName: "Raisha", fullName: "Raisha Syifa", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Raisha" },
+    { stageName: "Ribka", fullName: "Ribka Budiman", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Ribka" },
+    { stageName: "Victoria", fullName: "Victoria Kimberly", team: "Team Passion", img: "https://via.placeholder.com/300x400/ffb703/000000?text=Victoria" },
+
+    // --- TEAM LOVE ---
+    { stageName: "Anindya", fullName: "Anindya Ramadhani", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Anindya" },
+    { stageName: "Aurellia", fullName: "Aurellia", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Aurellia" },
+    { stageName: "Aurhel", fullName: "Aurhel Alana", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Aurhel" },
+    { stageName: "Celline", fullName: "Celline Thefani", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Celline" },
+    { stageName: "Cynthia", fullName: "Cynthia Yaputera", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Cynthia" },
+    { stageName: "Fiony", fullName: "Fiony Alveria", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Fiony" },
+    { stageName: "Fritzy", fullName: "Fritzy Rosmerian", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Fritzy" },
+    { stageName: "Grace", fullName: "Grace Octaviani", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Grace" },
+    { stageName: "Hillary", fullName: "Hillary Abigail", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Hillary" },
+    { stageName: "Indah", fullName: "Indah Cahya", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Indah" },
+    { stageName: "Jazzlyn", fullName: "Jazzlyn Trisha", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Jazzlyn" },
+    { stageName: "Michelle A.", fullName: "Michelle Alexandra", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Michelle+A" },
+    { stageName: "Nayla", fullName: "Nayla Suji", team: "Team Love", img: "https://via.placeholder.com/300x400/3a86ff/FFFFFF?text=Nayla" },
+
+    // --- TRAINEE ---
+    { stageName: "Astrella", fullName: "Astrella Virgiananda", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Astrella" },
+    { stageName: "Bong", fullName: "Bong Aprilli", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Bong" },
+    { stageName: "Hagia", fullName: "Hagia Sopia", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Hagia" },
+    { stageName: "Humaria", fullName: "Humaria Ramadhani", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Humaria" },
+    { stageName: "Jacquelin", fullName: "Jacquelin Immanuela", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Jacquelin" },
+    { stageName: "Jemima", fullName: "Jemima Evodie", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Jemima" },
+    { stageName: "Mikaela", fullName: "Mikaela Kusjanto", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Mikaela" },
+    { stageName: "Nur Intan", fullName: "Nur Intan", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Nur+Intan" },
+    { stageName: "Afera", fullName: "Afera Thalia", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Afera" },
+    { stageName: "Carissa", fullName: "Carissa Dini", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Carissa" },
+    { stageName: "Christabella", fullName: "Christabella Bonita", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Christabella" },
+    { stageName: "Fahira", fullName: "Fahira Putri", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Fahira" },
+    { stageName: "Fatimah", fullName: "Fatimah Azzahra", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Fatimah" },
+    { stageName: "Heidi", fullName: "Heidi Suyangga", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Heidi" },
+    { stageName: "Mxine", fullName: "Mxine Faye", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Mxine" },
+    { stageName: "Putry", fullName: "Putry Jazyta", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Putry" },
+    { stageName: "Ralyne", fullName: "Ralyne Van Irwan", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Ralyne" },
+    { stageName: "Sona", fullName: "Sona Kalyana", team: "Trainee", img: "https://via.placeholder.com/300x400/8338ec/FFFFFF?text=Sona" }
   ];
 
   let authModal;
@@ -581,7 +656,11 @@ Sudah punya akun?
               email: devlinEmail,
               role: "superadmin",
               cash: 999999,
-              unlockedShows: []
+              unlockedShows: [],
+              bio: "Admin Fans48 Official Hub",
+              avatar: "",
+              bgImage: "",
+              topOshis: ["Freya", "Marsha", "Christy", "Fiony", "Greesel"]
             });
           }
         }
@@ -598,7 +677,11 @@ Sudah punya akun?
             email: devlinEmail,
             role: "superadmin",
             cash: 999999,
-            unlockedShows: []
+            unlockedShows: [],
+            bio: "Admin Fans48 Official Hub",
+            avatar: "",
+            bgImage: "",
+            topOshis: ["Freya", "Marsha", "Christy", "Fiony", "Greesel"]
           });
         }
       }
@@ -653,7 +736,11 @@ Sudah punya akun?
           email: firebaseUser.email,
           role: defaultRole,
           cash: defaultRole === "superadmin" ? 999999 : 0,
-          unlockedShows: []
+          unlockedShows: [],
+          bio: "Halo, aku wota JKT48!",
+          avatar: "",
+          bgImage: "",
+          topOshis: ["", "", "", "", ""]
         };
         await setDoc(userDocRef, fallbackUser);
         currentUserData = { uid, ...fallbackUser };
@@ -667,7 +754,11 @@ Sudah punya akun?
           username: firebaseUser.email === "devlinpurnomo1@gmail.com" ? "@Devlin" : "@user",
           email: firebaseUser.email,
           role: firebaseUser.email === "devlinpurnomo1@gmail.com" ? "superadmin" : "pelanggan",
-          cash: firebaseUser.email === "devlinpurnomo1@gmail.com" ? 999999 : 0
+          cash: firebaseUser.email === "devlinpurnomo1@gmail.com" ? 999999 : 0,
+          bio: "",
+          avatar: "",
+          bgImage: "",
+          topOshis: []
         };
       }
     }
@@ -757,7 +848,11 @@ Sudah punya akun?
           email,
           role: "pelanggan",
           cash: 0,
-          unlockedShows: []
+          unlockedShows: [],
+          bio: "Halo JKT48 Fans!",
+          avatar: "",
+          bgImage: "",
+          topOshis: ["", "", "", "", ""]
         });
         toast("Akun berhasil dibuat!", "success");
         authModal.hide();
@@ -810,8 +905,9 @@ Sudah punya akun?
       </button>
 
       <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
-        <li><span class="dropdown-item-text">${escapeHTML(currentUserData.username)}</span></li>
+        <li><span class="dropdown-item-text text-muted">${escapeHTML(currentUserData.username)}</span></li>
         <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#" onclick="window.renderPage('profile')"><i class="fa-solid fa-id-card me-2"></i>Profil Saya</a></li>
         <li><a class="dropdown-item" href="#" onclick="window.renderPage('settings')"><i class="fa-solid fa-gear me-2"></i>Settings</a></li>
         ${canAccessAdmin() ? `<li><a class="dropdown-item text-danger fw-bold" href="#" onclick="window.renderPage('admin')"><i class="fa-solid fa-user-shield me-2"></i>Admin Panel</a></li>` : ""}
         <li><a class="dropdown-item text-danger" href="#" onclick="window.logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Keluar</a></li>
@@ -838,6 +934,14 @@ Sudah punya akun?
       else if (page === "memberLive") container.innerHTML = getMemberLiveHTML();
       else if (page === "member") container.innerHTML = getMemberHTML();
       else if (page === "topup") container.innerHTML = getTopupHTML();
+      else if (page === "profile") {
+        if (!currentUserData) {
+          toast("Silakan login terlebih dahulu!", "error");
+          window.openAuth();
+          return;
+        }
+        container.innerHTML = getProfileHTML();
+      }
       else if (page === "admin") {
         if (!canAccessAdmin()) {
           toast("Akses ditolak!", "error");
@@ -1263,25 +1367,173 @@ Sudah punya akun?
     bukaQrisModal();
   };
 
+  // --- HALAMAN MEMBER DENGAN FILTER TEAM ---
   function getMemberHTML() {
+    const filteredMembers = activeMemberFilter === "All" 
+      ? members 
+      : members.filter(m => m.team === activeMemberFilter);
+
+    const teams = ["All", "Team Dream", "Team Passion", "Team Love", "Trainee"];
+
     return `
     <div class="section-title">
-      <h3 class="fw-bold"><i class="fa-solid fa-users text-danger me-2"></i>Member</h3>
+      <h3 class="fw-bold"><i class="fa-solid fa-users text-danger me-2"></i>JKT48 Member</h3>
+      <small class="text-muted">Pilih menu team atau lihat semua anggota</small>
     </div>
+
+    <!-- Filter Menu Teams -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+      ${teams.map(t => `
+        <button class="btn ${activeMemberFilter === t ? 'btn-danger fw-bold' : 'btn-outline-secondary'} btn-sm" onclick="window.filterMember('${t}')">
+          ${t}
+        </button>
+      `).join("")}
+    </div>
+
     <div class="row row-cols-2 row-cols-md-4 g-4">
-      ${members.map(m => `
+      ${filteredMembers.map(m => `
         <div class="col">
           <div class="card overflow-hidden h-100">
             <img src="${m.img}" class="w-100 member-img">
             <div class="p-3">
-              <span class="badge bg-danger">Member</span>
-              <h5 class="fw-bold mt-2">${m.stageName}</h5>
-              <small class="text-muted">${m.fullName}</small>
+              <span class="badge bg-danger mb-1">${m.team}</span>
+              <h5 class="fw-bold mt-1">${escapeHTML(m.stageName)}</h5>
+              <small class="text-muted">${escapeHTML(m.fullName)}</small>
             </div>
           </div>
         </div>`).join("")}
     </div>`;
   }
+
+  window.filterMember = function(teamName) {
+    activeMemberFilter = teamName;
+    const container = document.getElementById("main-content");
+    container.innerHTML = getMemberHTML();
+  };
+
+  // --- HALAMAN PROFIL SAYA ---
+  function getProfileHTML() {
+    const u = currentUserData || {};
+    const topOshis = u.topOshis || ["", "", "", "", ""];
+    const bgStyle = u.bgImage ? `background: url('${u.bgImage}') center/cover no-repeat;` : "";
+
+    return `
+    <div class="card overflow-hidden mb-4" style="${bgStyle}">
+      <div class="card-body p-4" style="background: rgba(11,12,16,0.75); backdrop-filter: blur(8px);">
+        <div class="row align-items-center">
+          <div class="col-md-3 text-center mb-3 mb-md-0">
+            <img src="${u.avatar || 'https://via.placeholder.com/150x150/e60012/FFFFFF?text=User'}" class="rounded-circle border border-danger shadow" style="width: 120px; height: 120px; object-fit: cover;">
+          </div>
+          <div class="col-md-9">
+            <h2 class="fw-bold mb-1">${escapeHTML(u.name || 'User')} <span class="text-warning fs-5">(${escapeHTML(u.username || '@user')})</span></h2>
+            <p class="text-muted mb-2"><i class="fa-solid fa-envelope me-1"></i> ${escapeHTML(u.email || '')}</p>
+            <p class="mb-3">${escapeHTML(u.bio || 'Belum ada bio singkat.')}</p>
+            <div class="cash-badge d-inline-block">
+              <i class="fa-solid fa-coins me-1"></i> ${(u.cash || 0).toLocaleString()} Cash
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- FORM EDIT PROFIL -->
+      <div class="col-lg-6">
+        <div class="card p-4 h-100">
+          <h5 class="fw-bold mb-3"><i class="fa-solid fa-user-pen text-danger me-2"></i>Edit Profil & Informasi</h5>
+          <form onsubmit="window.updateProfileData(event)">
+            <div class="mb-3">
+              <label class="form-label">Nama Lengkap</label>
+              <input id="profileName" class="form-control" value="${escapeHTML(u.name || '')}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input id="profileUsername" class="form-control" value="${escapeHTML(u.username || '')}" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Bio / Deskripsi</label>
+              <textarea id="profileBio" class="form-control" rows="2" placeholder="Ceritakan tentang dirimu atau oshi-mu...">${escapeHTML(u.bio || '')}</textarea>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">URL Foto Profil (Avatar)</label>
+              <input id="profileAvatar" class="form-control" value="${escapeHTML(u.avatar || '')}" placeholder="https://...">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">URL Foto Latar Belakang (Background)</label>
+              <input id="profileBg" class="form-control" value="${escapeHTML(u.bgImage || '')}" placeholder="https://...">
+            </div>
+            <button type="submit" class="btn btn-danger w-100 fw-bold">Simpan Perubahan</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- TOP 5 OSHI -->
+      <div class="col-lg-6">
+        <div class="card p-4 h-100">
+          <h5 class="fw-bold mb-3"><i class="fa-solid fa-heart text-danger me-2"></i>Top 5 Oshi JKT48</h5>
+          <form onsubmit="window.updateTopOshis(event)">
+            <p class="text-muted small mb-3">Tuliskan nama 5 member JKT48 favoritmu:</p>
+            ${[0, 1, 2, 3, 4].map(i => `
+              <div class="mb-2 input-group">
+                <span class="input-group-text bg-dark text-warning border-secondary">#${i+1}</span>
+                <input id="oshi${i}" class="form-control oshi-input" value="${escapeHTML(topOshis[i] || '')}" placeholder="Nama Oshi ${i+1}">
+              </div>
+            `).join("")}
+            <button type="submit" class="btn btn-warning text-dark w-100 fw-bold mt-3">Simpan Top 5 Oshi</button>
+          </form>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  window.updateProfileData = async function(e) {
+    e.preventDefault();
+    if (!currentUserData) return;
+
+    const name = document.getElementById("profileName").value.trim();
+    let username = document.getElementById("profileUsername").value.trim();
+    if (!username.startsWith("@")) username = "@" + username;
+    const bio = document.getElementById("profileBio").value.trim();
+    const avatar = document.getElementById("profileAvatar").value.trim();
+    const bgImage = document.getElementById("profileBg").value.trim();
+
+    try {
+      await updateDoc(doc(db, "users", currentUserData.uid), {
+        name,
+        username,
+        bio,
+        avatar,
+        bgImage
+      });
+      toast("Profil berhasil diperbarui!", "success");
+      renderPage("profile");
+    } catch (err) {
+      toast("Gagal memperbarui profil: " + err.message, "error");
+    }
+  };
+
+  window.updateTopOshis = async function(e) {
+    e.preventDefault();
+    if (!currentUserData) return;
+
+    const topOshis = [
+      document.getElementById("oshi0").value.trim(),
+      document.getElementById("oshi1").value.trim(),
+      document.getElementById("oshi2").value.trim(),
+      document.getElementById("oshi3").value.trim(),
+      document.getElementById("oshi4").value.trim()
+    ];
+
+    try {
+      await updateDoc(doc(db, "users", currentUserData.uid), {
+        topOshis
+      });
+      toast("Top 5 Oshi berhasil disimpan!", "success");
+      renderPage("profile");
+    } catch (err) {
+      toast("Gagal menyimpan oshi: " + err.message, "error");
+    }
+  };
 
   function getMemberLiveHTML() {
     return `
@@ -1340,10 +1592,13 @@ Sudah punya akun?
 
   function applySettings() {
     document.body.classList.toggle("light-mode", settings.theme === "light");
-    document.documentElement.style.setProperty("--text-color", settings.fontColor);
+    let finalColor = settings.fontColor;
+    if (settings.theme === "light" && (finalColor === "#f1f1f1" || finalColor === "#ffffff")) {
+      finalColor = "#171717";
+    }
+    document.documentElement.style.setProperty("--text-color", finalColor);
   }
 
-  // Fungsi helper otomatis format link YouTube agar bisa tampil di iframe Player
   function formatEmbedUrl(url) {
     if (!url) return "";
     if (url.includes("watch?v=")) {
@@ -1393,7 +1648,7 @@ Sudah punya akun?
         const data = docSnap.data();
         const div = document.createElement("div");
         div.className = "small mb-2";
-        div.innerHTML = `<span class="text-warning fw-bold">${escapeHTML(data.sender || "Anonim")}:</span> <span>${escapeHTML(data.message || "")}</span>`;
+        div.innerHTML = `<span class="text-warning fw-bold">${escapeHTML(data.sender || "Anonim")}:</span> <span class="text-white">${escapeHTML(data.message || "")}</span>`;
         chatBox.appendChild(div);
       });
       chatBox.scrollTop = chatBox.scrollHeight;
@@ -1447,7 +1702,7 @@ Sudah punya akun?
 <div id="qrisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
   <div class="modal-content" style="padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
     <h3 style="margin-top: 0;">Pembayaran QRIS</h3>
-    <p style="font-size: 14px; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
+    <p class="text-muted" style="font-size: 14px; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
 
     <!-- GANTI 'URL_GAMBAR_QRIS_LU.png' DENGAN LINK/PATH GAMBAR QRIS LU -->
     <img id="qrisImage" src="URL_GAMBAR_QRIS_LU.png" alt="QRIS Code" style="width: 100%; max-width: 250px; height: auto; border-radius: 8px; border: 1px solid var(--card-border); padding: 5px;">
@@ -1476,7 +1731,7 @@ Sudah punya akun?
         cash: (currentUserData.cash || 0) + selectedTopupAmount
       });
 
-      toast(`Konfirmasi berhasil! Saldo +${selectedTopupAmount} Cash telah ditambahkan.`, "success");
+      toast(`Konfirmasi berhasil! Saldo +${selectedTopupAmount} Cash telah ditambahkan ke akun.`, "success");
       tutupQrisModal();
     } catch (e) {
       toast("Gagal memproses top up: " + e.message, "error");
