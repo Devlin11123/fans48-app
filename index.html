@@ -37,33 +37,65 @@ body.light-mode {
 }
 
 body.light-mode .navbar {
-    background:rgba(255,255,255,.9);
+    background:rgba(255,255,255,.9)!important;
+    border-bottom:1px solid var(--card-border)!important;
 }
 
 body.light-mode .navbar-brand,
+body.light-mode .nav-link,
 body.light-mode .card,
-body.light-mode .fw-bold,
 body.light-mode h1,
 body.light-mode h2,
 body.light-mode h3,
 body.light-mode h4,
 body.light-mode h5,
-body.light-mode h6 {
+body.light-mode h6,
+body.light-mode p,
+body.light-mode span,
+body.light-mode small,
+body.light-mode label,
+body.light-mode th,
+body.light-mode td {
     color:var(--text-color)!important;
 }
 
 body.light-mode .form-control,
 body.light-mode .form-select {
-    background:#fff!important;
-    color:#111!important;
+    background:#ffffff!important;
+    color:#171717!important;
+    border:1px solid var(--card-border)!important;
 }
 
 body.light-mode .dropdown-menu {
-    background:#fff!important;
+    background:#ffffff!important;
+    border:1px solid var(--card-border)!important;
 }
 
 body.light-mode .dropdown-item {
-    color:#111!important;
+    color:#171717!important;
+}
+
+body.light-mode .dropdown-item:hover {
+    background:#f3f4f6!important;
+}
+
+body.light-mode .modal-content {
+    background:#ffffff!important;
+    color:#171717!important;
+    border:1px solid var(--card-border)!important;
+}
+
+body.light-mode .btn-close {
+    filter: invert(1);
+}
+
+body.light-mode .table {
+    color:#171717!important;
+}
+
+body.light-mode .chat-box {
+    background:#f8f9fa!important;
+    color:#171717!important;
 }
 
 .navbar {
@@ -976,7 +1008,7 @@ Sudah punya akun?
         <div class="col-md-2"><button class="btn btn-success fw-bold w-100" onclick="window.createRedeemCode()">Buat Kode</button></div>
       </div>
       <div class="table-responsive">
-        <table class="table table-dark align-middle">
+        <table class="table align-middle">
           <thead><tr><th>Kode</th><th>Cash</th><th>Kuota</th><th>Aksi</th></tr></thead>
           <tbody>
             ${redeemCodes.map(r => `
@@ -1024,7 +1056,7 @@ Sudah punya akun?
     <div class="card p-4">
       <h5 class="fw-bold mb-3"><i class="fa-solid fa-users me-2"></i>Daftar Pengguna</h5>
       <div class="table-responsive">
-        <table class="table table-dark align-middle">
+        <table class="table align-middle">
           <thead><tr><th>Nama</th><th>Username</th><th>Email</th><th>Cash</th><th>Role</th></tr></thead>
           <tbody>
             ${usersList.map(u => `
@@ -1314,7 +1346,6 @@ Sudah punya akun?
   // Fungsi helper otomatis format link YouTube agar bisa tampil di iframe Player
   function formatEmbedUrl(url) {
     if (!url) return "";
-    // Jika link YouTube biasa (watch?v=) atau youtu.be, ubah ke embed format
     if (url.includes("watch?v=")) {
       const videoId = url.split("watch?v=")[1].split("&")[0];
       return `https://www.youtube.com/embed/${videoId}?autoplay=1`;
@@ -1334,7 +1365,6 @@ Sudah punya akun?
     if (!item) return;
 
     document.getElementById("playerTitle").innerText = item.setlist;
-    // Menggunakan link yang diatur admin (dikonversi otomatis jika link YouTube biasa)
     document.getElementById("streamIframe").src = formatEmbedUrl(item.embedUrl);
 
     listenLiveChat(id);
@@ -1415,12 +1445,12 @@ Sudah punya akun?
 
 <!-- === MODAL QRIS & KONFIRMASI TOP UP === -->
 <div id="qrisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
-  <div style="background: #ffffff; padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; font-family: Arial, sans-serif; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
-    <h3 style="margin-top: 0; color: #333;">Pembayaran QRIS</h3>
-    <p style="font-size: 14px; color: #666; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
+  <div class="modal-content" style="padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+    <h3 style="margin-top: 0;">Pembayaran QRIS</h3>
+    <p style="font-size: 14px; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
 
     <!-- GANTI 'URL_GAMBAR_QRIS_LU.png' DENGAN LINK/PATH GAMBAR QRIS LU -->
-    <img id="qrisImage" src="URL_GAMBAR_QRIS_LU.png" alt="QRIS Code" style="width: 100%; max-width: 250px; height: auto; border-radius: 8px; border: 1px solid #ddd; padding: 5px;">
+    <img id="qrisImage" src="URL_GAMBAR_QRIS_LU.png" alt="QRIS Code" style="width: 100%; max-width: 250px; height: auto; border-radius: 8px; border: 1px solid var(--card-border); padding: 5px;">
 
     <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
       <button onclick="tutupQrisModal()" style="padding: 10px 16px; background: #6c757d; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Batal</button>
