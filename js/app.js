@@ -147,24 +147,6 @@ async function fetchUserData(uid) {
     currentUserData = null;
   }
 }
-  } catch (err) {
-    console.error("Fetch User Data Error:", err);
-    if (firebaseUser) {
-      currentUserData = {
-        uid,
-        name: firebaseUser.email === "devlinpurnomo1@gmail.com" ? "Devlin" : firebaseUser.email.split('@')[0],
-        username: firebaseUser.email === "devlinpurnomo1@gmail.com" ? "@Devlin" : "@user",
-        email: firebaseUser.email,
-        role: firebaseUser.email === "devlinpurnomo1@gmail.com" ? "superadmin" : "pelanggan",
-        cash: firebaseUser.email === "devlinpurnomo1@gmail.com" ? 999999 : 0,
-        bio: "",
-        avatar: "",
-        bgImage: "",
-        topOshis: []
-      };
-    }
-  }
-}
 
 function initRealtimeListeners() {
   onSnapshot(collection(db, "theater"), (snapshot) => {
