@@ -215,7 +215,7 @@ document.addEventListener("submit", async (e) => {
     } catch (err) {
       toast("Gagal masuk: " + err.message, "error");
     }
-  } else if (e.target && e.target.id === "registerForm") {
+ } else if (e.target && e.target.id === "registerForm") {
     e.preventDefault();
     const name = document.getElementById("regName").value.trim();
     let username = document.getElementById("regUsername").value.trim();
@@ -224,12 +224,15 @@ document.addEventListener("submit", async (e) => {
     const pass = document.getElementById("regPassword").value;
 
     try {
+      // 1. Buat akun di Firebase Authentication
       const userCred = await createUserWithEmailAndPassword(auth, email, pass);
       const uid = userCred.user.uid;
+
+      // 2. SIMPAN DATA PROFIL KE FIRESTORE COLLECTION 'users'
       await setDoc(doc(db, "users", uid), {
-        name,
-        username,
-        email,
+        name: name,
+        username: username,
+        email: email,
         role: "pelanggan",
         cash: 0,
         unlockedShows: [],
@@ -238,10 +241,12 @@ document.addEventListener("submit", async (e) => {
         bgImage: "",
         topOshis: ["", "", "", "", ""]
       });
-      toast("Akun berhasil dibuat!", "success");
+
+      toast("Akun berhasil dibuat dan disimpan ke database!", "success");
       authModal.hide();
     } catch (err) {
       toast("Gagal daftar: " + err.message, "error");
+      console.error("Register Error:", err);
     }
   }
 });
