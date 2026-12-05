@@ -6,14 +6,13 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/10.8.0/firebase
 // KONFIGURASI PROYEK FIREBASE ANDA
 // =========================================
 const firebaseConfig = {
-  apiKey: "AIzaSyCEZEv9CKBLXgNcDSlpD4wjDMomzlIlCYc",
-  authDomain: "fans-48-project.firebaseapp.com",
-  databaseURL: "https://fans-48-project-default-rtdb.firebaseio.com",
-  projectId: "fans-48-project",
-  storageBucket: "fans-48-project.firebasestorage.app",
-  messagingSenderId: "947248601631",
-  appId: "1:947248601631:web:9d846644ee439cbd8fd32a",
-  measurementId: "G-519WHGEDS9"
+  apiKey: "AIzaSyAnqW79drGUG_0jfqJaXOqy0uxPzoZJz-M",
+  authDomain: "fans48-app.firebaseapp.com",
+  projectId: "fans48-app",
+  storageBucket: "fans48-app.firebasestorage.app",
+  messagingSenderId: "44407114480",
+  appId: "1:44407114480:web:1ec3875a60c53d68455035",
+  measurementId: "G-K6TG962WQ6"
 };
 
 export const app = initializeApp(firebaseConfig);
