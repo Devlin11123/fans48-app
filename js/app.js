@@ -42,61 +42,6 @@ let settings = JSON.parse(localStorage.getItem("fans48_settings")) || {
 let authModal;
 let playerModal;
 
-// Fitur Otomatis untuk Akun Devlin
-async function ensureDevlinAccountExists() {
-  const devlinEmail = "devlinpurnomo1@gmail.com";
-  const devlinPass = "HARIlahir29@";
-  const devlinName = "Devlin";
-  const devlinUsername = "@Devlin";
-
-  try {
-    if (!auth.currentUser) {
-      try {
-        await signInWithEmailAndPassword(auth, devlinEmail, devlinPass);
-      } catch (signInErr) {
-        if (signInErr.code === "auth/user-not-found" || signInErr.code === "auth/invalid-credential") {
-          const userCred = await createUserWithEmailAndPassword(auth, devlinEmail, devlinPass);
-          const uid = userCred.user.uid;
-          await setDoc(doc(db, "users", uid), {
-            name: devlinName,
-            username: devlinUsername,
-            email: devlinEmail,
-            role: "superadmin",
-            cash: 999999,
-            unlockedShows: [],
-            bio: "Admin Fans48 Official Hub",
-            avatar: "",
-            bgImage: "",
-            topOshis: ["Freya", "Marsha", "Christy", "Fiony", "Greesel"]
-          });
-        }
-      }
-    }
-
-    if (auth.currentUser && auth.currentUser.email === devlinEmail) {
-      const uid = auth.currentUser.uid;
-      const userDocRef = doc(db, "users", uid);
-      const snap = await getDoc(userDocRef);
-      if (!snap.exists()) {
-        await setDoc(userDocRef, {
-          name: devlinName,
-          username: devlinUsername,
-          email: devlinEmail,
-          role: "superadmin",
-          cash: 999999,
-          unlockedShows: [],
-          bio: "Admin Fans48 Official Hub",
-          avatar: "",
-          bgImage: "",
-          topOshis: ["Freya", "Marsha", "Christy", "Fiony", "Greesel"]
-        });
-      }
-    }
-  } catch (e) {
-    console.warn("Auto sync Devlin account notice:", e.message);
-  }
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   authModal = new bootstrap.Modal(document.getElementById("authModal"));
   playerModal = new bootstrap.Modal(document.getElementById("playerModal"));
@@ -110,8 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (e) {
     console.error("Firebase Listener Error:", e);
   }
-
-  ensureDevlinAccountExists();
 
   onAuthStateChanged(auth, async (user) => {
     firebaseUser = user;
