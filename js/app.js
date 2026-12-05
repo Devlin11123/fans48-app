@@ -102,7 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
   playerModal = new bootstrap.Modal(document.getElementById("playerModal"));
 
   applySettings();
-  window.renderPage("home");
+  // window.renderPage("home"); udah dihapus dari sini, biar gak balapan sama Firebase!
   updateAuthUI();
 
   try {
@@ -125,6 +125,8 @@ document.addEventListener("DOMContentLoaded", () => {
       currentUserData = null;
     }
     updateAuthUI();
+    
+    // Halaman bakal dirender di sini, setelah status login bener-bener selesai dicek
     window.renderPage(currentPage);
   });
 });
