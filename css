@@ -1,1 +1,289 @@
+:root {
+    --primary-color:#e60012;
+    --primary-glow:rgba(230,0,18,.4);
+    --dark-bg:#0b0c10;
+    --card-bg:#151821;
+    --card-border:#262b3a;
+    --text-color:#f1f1f1;
+    --muted-color:#a0a5b5;
+    --accent-gold:#ffb703;
+}
 
+body {
+    background:var(--dark-bg);
+    color:var(--text-color);
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    transition:.3s;
+}
+    
+/* Perbaikan warna teks deskripsi agar jelas terbaca di Dark Mode */
+body:not(.light-mode) .text-muted, 
+body:not(.light-mode) p.text-muted, 
+body:not(.light-mode) small.text-muted {
+    color: #b0b8c4 !important;
+}
+    
+body.light-mode {
+    --dark-bg:#f3f4f6;
+    --card-bg:#ffffff;
+    --card-border:#d9dce3;
+    --text-color:#171717;
+    --muted-color:#555b66;
+}
+
+body.light-mode .navbar {
+    background:rgba(255,255,255,.9)!important;
+    border-bottom:1px solid var(--card-border)!important;
+}
+
+body.light-mode .navbar-brand,
+body.light-mode .nav-link,
+body.light-mode .card,
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode h5,
+body.light-mode h6,
+body.light-mode p,
+body.light-mode span,
+body.light-mode small,
+body.light-mode label,
+body.light-mode th,
+body.light-mode td {
+    color:var(--text-color)!important;
+}
+
+body.light-mode .text-muted {
+    color: var(--muted-color)!important;
+}
+
+body.light-mode .form-control,
+body.light-mode .form-select {
+    background:#ffffff!important;
+    color:#171717!important;
+    border:1px solid var(--card-border)!important;
+}
+
+body.light-mode .dropdown-menu {
+    background:#ffffff!important;
+    border:1px solid var(--card-border)!important;
+}
+
+body.light-mode .dropdown-item {
+    color:#171717!important;
+}
+
+body.light-mode .dropdown-item:hover {
+    background:#f3f4f6!important;
+}
+
+body.light-mode .modal-content {
+    background:#ffffff!important;
+    color:#171717!important;
+    border:1px solid var(--card-border)!important;
+}
+
+body.light-mode .btn-close {
+    filter: invert(1);
+}
+
+body.light-mode .table {
+    color:#171717!important;
+}
+
+body.light-mode .chat-box {
+    background:#f8f9fa!important;
+    color:#171717!important;
+}
+
+.navbar {
+    background:rgba(11,12,16,.88);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--card-border);
+}
+
+.navbar-brand {
+    font-weight:800;
+    color:#fff!important;
+}
+
+.navbar-brand span {
+    color:var(--primary-color);
+}
+
+.nav-link {
+    color:var(--muted-color)!important;
+    font-weight:600;
+    padding:.5rem 1rem!important;
+    border-radius:8px;
+    transition: all 0.2s ease-in-out;
+}
+
+.nav-link:hover {
+    color:#fff!important;
+    background:rgba(255,255,255,.05);
+}
+
+.nav-link.active {
+    color:#fff!important;
+    background:linear-gradient(135deg,var(--primary-color),#b3000e);
+}
+
+#main-content {
+    transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#main-content.page-hidden {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.card {
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    color:var(--text-color);
+    transition:.3s;
+}
+
+.card:hover {
+    border-color:rgba(230,0,18,.5);
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, rgba(230,0,18,0.2), rgba(15,18,25,0.9)), var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 40px 30px;
+}
+
+.feature-card {
+    height: 100%;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--primary-color);
+}
+
+.topup-card {
+    position:relative;
+    background:var(--card-bg);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:20px;
+    text-align:center;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.topup-card:hover {
+    transform:translateY(-5px);
+    border-color:var(--accent-gold);
+}
+
+.topup-card.popular {
+    border-color:var(--primary-color);
+}
+
+.badge-popular {
+    position:absolute;
+    top:0;
+    right:0;
+    background:var(--primary-color);
+    color:#fff;
+    font-size:.7rem;
+    font-weight:bold;
+    padding:4px 12px;
+    border-bottom-left-radius:10px;
+}
+
+.cash-badge {
+    background:linear-gradient(135deg,#1e2330,#13161f);
+    border:1px solid var(--accent-gold);
+    color:var(--accent-gold);
+    font-weight:700;
+    padding:6px 16px;
+    border-radius:30px;
+    cursor:pointer;
+}
+
+.form-control,
+.form-select {
+    background:#11131a!important;
+    border:1px solid var(--card-border)!important;
+    color:#fff!important;
+    border-radius:10px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color:var(--primary-color)!important;
+    box-shadow:0 0 10px var(--primary-glow)!important;
+}
+
+.section-title {
+    border-left:5px solid var(--primary-color);
+    padding-left:12px;
+    margin-bottom:24px;
+}
+
+.modal-content {
+    background:var(--card-bg);
+    color:var(--text-color);
+    border:1px solid var(--card-border);
+    border-radius:20px;
+}
+
+.badge-live {
+    background:var(--primary-color);
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%,100% {opacity:1}
+    50% {opacity:.6}
+}
+
+.member-img {
+    height:240px;
+    object-fit:cover;
+}
+
+.ratio-16x9 {
+    position:relative;
+    width:100%;
+    padding-top:56.25%;
+    background:#000;
+}
+
+.ratio-16x9 iframe {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+}
+
+.chat-box {
+    height:350px;
+    overflow-y:auto;
+    background:#0e1017;
+}
+
+.settings-color {
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:3px solid transparent;
+    cursor:pointer;
+}
+
+.settings-color.active {
+    border-color:#fff;
+    box-shadow:0 0 0 2px #000;
+}
