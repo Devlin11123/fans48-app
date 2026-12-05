@@ -10,7 +10,7 @@ export const members = [
   { stageName: "Jesslyn", fullName: "Jesslyn Elly", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Jesslyn" },
   { stageName: "Marsha", fullName: "Marsha Lenathea", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Marsha" },
   { stageName: "Nina", fullName: "Nina Tutachia", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Nina" },
-  { stageName: "Oline", fullName: "Oline Manuel", team: "Team Dream", img: "https://share.google/u9zuXErGXmXkqxh7K" },
+  { stageName: "Oline", fullName: "Oline Manuel", team: "Team Dream", img: "https://static.wikia.nocookie.net/akb48/images/b/b0/Oline_Manuel_JKT48_2026_%283%29.jpg/revision/latest?cb=20260418150811" },
   { stageName: "Ais", fullName: "Shabilqis Naila", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Shabilqis" },
 
   // --- TEAM PASSION ---
