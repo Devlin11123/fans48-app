@@ -133,25 +133,20 @@ async function fetchUserData(uid) {
   try {
     const userDocRef = doc(db, "users", uid);
     const userSnap = await getDoc(userDocRef);
+    
     if (userSnap.exists()) {
       currentUserData = { uid, ...userSnap.data() };
-    } else if (firebaseUser) {
-      const defaultRole = firebaseUser.email === "devlinpurnomo1@gmail.com" ? "superadmin" : "pelanggan";
-      const fallbackUser = {
-        name: firebaseUser.email === "devlinpurnomo1@gmail.com" ? "Devlin" : firebaseUser.displayName || firebaseUser.email.split('@')[0],
-        username: firebaseUser.email === "devlinpurnomo1@gmail.com" ? "@Devlin" : "@" + firebaseUser.email.split('@')[0],
-        email: firebaseUser.email,
-        role: defaultRole,
-        cash: defaultRole === "superadmin" ? 999999 : 0,
-        unlockedShows: [],
-        bio: "Halo, aku wota JKT48!",
-        avatar: "",
-        bgImage: "",
-        topOshis: ["", "", "", "", ""]
-      };
-      await setDoc(userDocRef, fallbackUser);
-      currentUserData = { uid, ...fallbackUser };
+    } else {
+      // Jika akun terdaftar di Auth tapi belum punya data di Firestore, tolak!
+      toast("Data akun tidak ditemukan di database!", "error");
+      await signOut(auth);
+      currentUserData = null;
     }
+  } catch (err) {
+    console.error("Fetch User Data Error:", err);
+    currentUserData = null;
+  }
+}
   } catch (err) {
     console.error("Fetch User Data Error:", err);
     if (firebaseUser) {
