@@ -33,6 +33,7 @@ let activeChatUnsubscribe = null;
 let activeShowId = null;
 let activeMemberFilter = "All";
 let selectedTopupAmount = 0;
+let hlsInstance = null;
 
 let settings = JSON.parse(localStorage.getItem("fans48_settings")) || {
   theme: "dark",
@@ -966,7 +967,7 @@ function formatEmbedUrl(url) {
   return url;
 }
 
-window.openPlayer = function(id, type) {
+window.openPlayer = function(id, type, streamType = "youtube") {
   activeShowId = id;
   let item = type === "theater" 
     ? theaterList.find(t => t.id === id) 
@@ -975,14 +976,59 @@ window.openPlayer = function(id, type) {
   if (!item) return;
 
   document.getElementById("playerTitle").innerText = item.setlist;
-  document.getElementById("streamIframe").src = formatEmbedUrl(item.embedUrl);
+
+  const iframe = document.getElementById("streamIframe");
+  const video = document.getElementById("hlsVideoPlayer");
+
+  // Cek apakah ini format HLS (.m3u8) atau YouTube biasa
+  if (streamType === "hls" || (item.embedUrl && item.embedUrl.includes(".m3u8"))) {
+    iframe.classList.add("d-none");
+    video.classList.remove("d-none");
+
+    if (Hls.isSupported()) {
+      if (hlsInstance) {
+        hlsInstance.destroy();
+      }
+      hlsInstance = new Hls();
+      hlsInstance.loadSource(item.embedUrl);
+      hlsInstance.attachMedia(video);
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        video.play().catch(e => console.log("Auto-play blocked:", e));
+      });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      // Dukungan native untuk Safari / iOS
+      video.src = item.embedUrl;
+      video.addEventListener('loadedmetadata', () => {
+        video.play();
+      });
+    }
+  } else {
+    // Mode YouTube biasa
+    video.classList.add("d-none");
+    iframe.classList.remove("d-none");
+    iframe.src = formatEmbedUrl(item.embedUrl);
+  }
 
   listenLiveChat(id);
   playerModal.show();
 };
 
 window.closePlayer = function() {
-  document.getElementById("streamIframe").src = "";
+  const iframe = document.getElementById("streamIframe");
+  const video = document.getElementById("hlsVideoPlayer");
+
+  if (iframe) iframe.src = "";
+  if (video) {
+    video.pause();
+    video.src = "";
+    video.classList.add("d-none");
+  }
+
+  if (hlsInstance) {
+    hlsInstance.destroy();
+    hlsInstance = null;
+  }
+
   if (activeChatUnsubscribe) {
     activeChatUnsubscribe();
     activeChatUnsubscribe = null;
