@@ -6,7 +6,7 @@ export const members = [
   { stageName: "Ella", fullName: "Gabriela Abigail", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Ella" },
   { stageName: "Gita", fullName: "Gita Sekar Andarini", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Gita" },
   { stageName: "Greesel", fullName: "Greesella Adhalia", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Greesel" },
-  { stageName: "Helisma", fullName: "Helisma Putri", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Helisma" },
+  { stageName: "Eli", fullName: "Helisma Putri", team: "Team Dream", img: "https://cdn.idn.media/idnaccount/avatar/500/0f4369fe4c881fe2dc077df5d1c6bba2.webp" },
   { stageName: "Jesslyn", fullName: "Jesslyn Elly", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Jesslyn" },
   { stageName: "Marsha", fullName: "Marsha Lenathea", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Marsha" },
   { stageName: "Nina", fullName: "Nina Tutachia", team: "Team Dream", img: "https://via.placeholder.com/300x400/e60012/FFFFFF?text=Nina" },
