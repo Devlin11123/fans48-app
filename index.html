@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fans48 - Streaming & Top Up Cash Hub (Firebase Integrated)</title>
+
+<!-- Bootstrap & FontAwesome -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Custom CSS -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container">
+
+<a class="navbar-brand fs-4" href="#" onclick="window.renderPage('home')">
+<i class="fa-solid fa-bolt text-danger me-2"></i>
+Fans<span>48</span>
+</a>
+
+<button class="navbar-toggler border-0 text-white"
+data-bs-toggle="collapse"
+data-bs-target="#navbarNav"> <i class="fa-solid fa-bars"></i> </button>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+<ul class="navbar-nav me-auto gap-2 mt-2 mt-lg-0">
+
+<li class="nav-item">
+<a class="nav-link active" id="nav-home"
+href="#" onclick="window.renderPage('home')">
+<i class="fa-solid fa-house me-1"></i>
+Home
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" id="nav-theater"
+href="#" onclick="window.renderPage('theater')">
+<i class="fa-solid fa-building-columns me-1"></i>
+Live Theater
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" id="nav-member-live"
+href="#" onclick="window.renderPage('memberLive')">
+<i class="fa-solid fa-tower-broadcast me-1"></i>
+Live Member
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" id="nav-member"
+href="#" onclick="window.renderPage('member')">
+<i class="fa-solid fa-users me-1"></i>
+Member
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" id="nav-topup"
+href="#" onclick="window.renderPage('topup')">
+<i class="fa-solid fa-coins me-1 text-warning"></i>
+Top Up Cash
+</a>
+</li>
+
+<li class="nav-item d-none" id="nav-admin-item">
+<a class="nav-link text-danger fw-bold"
+id="nav-admin"
+href="#" onclick="window.renderPage('admin')">
+<i class="fa-solid fa-user-shield me-1"></i>
+Admin Panel
+</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" id="nav-settings" href="#" onclick="window.renderPage('settings')">
+<i class="fa-solid fa-gear me-1"></i>
+Settings
+</a>
+</li>
+
+</ul>
+
+<div class="d-flex align-items-center gap-3 mt-3 mt-lg-0" id="userArea">
+  <button class="btn btn-outline-light fw-bold" onclick="window.openAuth()">
+    <i class="fa-solid fa-right-to-bracket me-1"></i> Masuk / Daftar
+  </button>
+</div>
+
+</div>
+</div>
+</nav>
+
+<div class="container my-4" id="main-content"></div>
+
+<!-- AUTH MODAL -->
+<div class="modal fade" id="authModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content p-3">
+
+<div class="modal-header border-0">
+<h5 class="modal-title fw-bold" id="authTitle">
+<i class="fa-solid fa-right-to-bracket text-danger me-2"></i>
+Login Akun
+</h5>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<form id="loginForm">
+<div class="mb-3">
+<label>Email</label>
+<input id="loginEmail" type="email" class="form-control" placeholder="nama@email.com" required>
+</div>
+
+<div class="mb-3">
+<label>Password</label>
+<input id="loginPassword" type="password" class="form-control" required>
+</div>
+
+<button type="submit" class="btn btn-danger w-100 fw-bold">Masuk</button>
+
+<div class="text-center mt-3">
+<small class="text-muted">
+Belum punya akun?
+<a href="#" onclick="window.toggleAuth('register')" class="text-warning fw-bold">Daftar sekarang</a>
+</small>
+</div>
+</form>
+
+<form id="registerForm" class="d-none">
+
+<div class="mb-3">
+<label>Nama Lengkap</label>
+<input id="regName" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Username</label>
+<input id="regUsername" class="form-control" placeholder="contoh: wota48" required>
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input id="regEmail" type="email" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Password</label>
+<input id="regPassword" type="password" class="form-control" required>
+</div>
+
+<button type="submit" class="btn btn-warning text-dark w-100 fw-bold">Buat Akun</button>
+
+<div class="text-center mt-3">
+<small class="text-muted">
+Sudah punya akun?
+<a href="#" onclick="window.toggleAuth('login')" class="text-danger fw-bold">Login</a>
+</small>
+</div>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+<!-- PLAYER MODAL -->
+<div class="modal fade" id="playerModal" tabindex="-1">
+<div class="modal-dialog modal-xl modal-dialog-centered">
+<div class="modal-content overflow-hidden">
+
+<div class="modal-header bg-dark">
+<h6 class="modal-title" id="playerTitle"></h6>
+<button class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="window.closePlayer()"></button>
+</div>
+
+<div class="modal-body p-0">
+<div class="row g-0">
+
+<div class="col-lg-8">
+<div class="ratio-16x9">
+<iframe id="streamIframe" allowfullscreen allow="autoplay"></iframe>
+</div>
+</div>
+
+<div class="col-lg-4">
+<div class="p-2 bg-dark border-bottom text-white">
+<i class="fa-solid fa-comments text-danger me-2"></i>Live Chat
+</div>
+
+<div class="chat-box p-3" id="chatContainer"></div>
+
+<form class="p-2 bg-dark d-flex gap-2" onsubmit="window.sendMessage(event)">
+<input id="chatInput" class="form-control" placeholder="Tulis pesan..." required>
+<button class="btn btn-danger"><i class="fa-solid fa-paper-plane"></i></button>
+</form>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- === MODAL QRIS & KONFIRMASI TOP UP === -->
+<div id="qrisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
+  <div class="modal-content" style="padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+    <h3 style="margin-top: 0;">Pembayaran QRIS</h3>
+    <p class="text-muted" style="font-size: 14px; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
+
+    <!-- GANTI 'URL_GAMBAR_QRIS_LU.png' DENGAN LINK/PATH GAMBAR QRIS LU -->
+    <img id="qrisImage" src="URL_GAMBAR_QRIS_LU.png" alt="QRIS Code" style="width: 100%; max-width: 250px; height: auto; border-radius: 8px; border: 1px solid var(--card-border); padding: 5px;">
+
+    <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
+      <button onclick="window.tutupQrisModal()" style="padding: 10px 16px; background: #6c757d; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Batal</button>
+      <button onclick="window.prosesKonfirmasiTopUp()" style="padding: 10px 16px; background: #28a745; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Konfirmasi Top Up</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
