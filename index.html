@@ -176,22 +176,17 @@ Sudah punya akun?
 </div>
 
 <!-- PLAYER MODAL -->
-<div class="modal fade" id="playerModal" tabindex="-1">
-<div class="modal-dialog modal-xl modal-dialog-centered">
-<div class="modal-content overflow-hidden">
+<div class="modal-body bg-dark text-white">
+  <h5 id="playerTitle" class="fw-bold mb-3">Judul Stream</h5>
+  
+  <!-- 1. Iframe untuk YouTube -->
+  <iframe id="streamIframe" class="w-100 rounded d-none" style="height: 450px; border: none;" allowfullscreen></iframe>
 
-<div class="modal-header bg-dark">
-<h6 class="modal-title" id="playerTitle"></h6>
-<button class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="window.closePlayer()"></button>
-</div>
+  <!-- 2. Video Player HTML5 untuk HLS (.m3u8) / IDN Live -->
+  <video id="hlsVideoPlayer" class="w-100 rounded d-none" controls autoplay style="height: 450px; background: #000;"></video>
 
-<div class="modal-body p-0">
-<div class="row g-0">
-
-<div class="col-lg-8">
-<div class="ratio-16x9">
-<iframe id="streamIframe" allowfullscreen allow="autoplay"></iframe>
-</div>
+  <!-- Kotak Chat -->
+  <div id="chatContainer" class="mt-3" style="max-height: 150px; overflow-y: auto;"></div>
 </div>
 
 <div class="col-lg-4">
