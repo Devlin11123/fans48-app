@@ -975,15 +975,16 @@ window.openPlayer = function(id, type, streamType = "youtube") {
 
   if (!item) return;
 
-  document.getElementById("playerTitle").innerText = item.setlist;
+  const titleEl = document.getElementById("playerTitle");
+  if (titleEl) titleEl.innerText = item.setlist;
 
   const iframe = document.getElementById("streamIframe");
   const video = document.getElementById("hlsVideoPlayer");
 
   // Cek apakah ini format HLS (.m3u8) atau YouTube biasa
   if (streamType === "hls" || (item.embedUrl && item.embedUrl.includes(".m3u8"))) {
-    iframe.classList.add("d-none");
-    video.classList.remove("d-none");
+    if (iframe) iframe.classList.add("d-none");
+    if (video) video.classList.remove("d-none");
 
     if (Hls.isSupported()) {
       if (hlsInstance) {
@@ -995,8 +996,7 @@ window.openPlayer = function(id, type, streamType = "youtube") {
       hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
         video.play().catch(e => console.log("Auto-play blocked:", e));
       });
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      // Dukungan native untuk Safari / iOS
+    } else if (video && video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = item.embedUrl;
       video.addEventListener('loadedmetadata', () => {
         video.play();
@@ -1004,13 +1004,30 @@ window.openPlayer = function(id, type, streamType = "youtube") {
     }
   } else {
     // Mode YouTube biasa
-    video.classList.add("d-none");
-    iframe.classList.remove("d-none");
-    iframe.src = formatEmbedUrl(item.embedUrl);
+    if (video) {
+      video.classList.add("d-none");
+      video.pause();
+      video.src = "";
+    }
+    if (iframe) {
+      iframe.classList.remove("d-none");
+      iframe.src = formatEmbedUrl(item.embedUrl);
+    }
   }
 
   listenLiveChat(id);
-  playerModal.show();
+
+  // Pengaman agar playerModal tidak undefined
+  if (!playerModal) {
+    const modalEl = document.getElementById("playerModal");
+    if (modalEl) {
+      playerModal = new bootstrap.Modal(modalEl);
+    }
+  }
+  
+  if (playerModal) {
+    playerModal.show();
+  }
 };
 
 window.closePlayer = function() {
