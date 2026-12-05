@@ -287,3 +287,25 @@ body.light-mode .chat-box {
     border-color:#fff;
     box-shadow:0 0 0 2px #000;
 }
+
+/* Efek Transisi Smooth Saat Pindah Halaman */
+#main-content {
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#main-content.page-hidden {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Animasi Halus Saat Hover Kartu & Tombol */
+.card, .btn, .nav-link, .topup-card {
+    transition: all 0.25s ease-in-out !important;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
