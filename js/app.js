@@ -723,36 +723,47 @@ window.prosesKonfirmasiTopUp = async function() {
   }
 };
 
-// --- HALAMAN MEMBER DENGAN FILTER TEAM ---
+// --- HALAMAN MEMBER DENGAN FILTER GENERASI & INFO LENGKAP TEAM ---
 function getMemberHTML() {
-  const filteredMembers = activeMemberFilter === "All" 
+  const filteredMembers = activeGenerationFilter === "All" 
     ? members 
-    : members.filter(m => m.team === activeMemberFilter);
+    : members.filter(m => m.generation === activeGenerationFilter);
 
-  const teams = ["All", "Team Dream", "Team Passion", "Team Love", "Trainee"];
+  // Daftar generasi dari All, Gen 1 sampai Gen 14
+  const generations = ["All", "Gen 1", "Gen 2", "Gen 3", "Gen 4", "Gen 5", "Gen 6", "Gen 7", "Gen 8", "Gen 9", "Gen 10", "Gen 11", "Gen 12", "Gen 13", "Gen 14"];
 
   return `
   <div class="section-title">
     <h3 class="fw-bold"><i class="fa-solid fa-users text-danger me-2"></i>JKT48 Member</h3>
-    <small class="text-muted">Pilih menu team atau lihat semua anggota</small>
+    <small class="text-muted">Pilih generasi member yang ingin kamu lihat</small>
   </div>
 
-  <!-- Filter Menu Teams -->
-  <div class="d-flex flex-wrap gap-2 mb-4">
-    ${teams.map(t => `
-      <button class="btn ${activeMemberFilter === t ? 'btn-danger fw-bold' : 'btn-outline-secondary'} btn-sm" onclick="window.filterMember('${t}')">
-        ${t}
+  <!-- Filter Menu Generasi (Gen 1 - 14) -->
+  <div class="d-flex flex-wrap gap-2 mb-4" id="generationFilterContainer">
+    ${generations.map(gen => `
+      <button class="btn ${activeGenerationFilter === gen ? 'btn-danger fw-bold' : 'btn-outline-secondary'} btn-sm" onclick="window.filterMemberByGen('${gen}')">
+        ${gen === 'All' ? 'Semua' : gen}
       </button>
     `).join("")}
   </div>
 
   <div class="row row-cols-2 row-cols-md-4 g-4">
-    ${filteredMembers.map(m => `
+    ${filteredMembers.length === 0 ? `
+      <div class="col-12 text-center py-5">
+        <img src="https://media.giphy.com/media/3ohs7KivF6cFyPaeDm/giphy.gif" alt="Kucing Pusing" style="width: 130px; height: 130px; object-fit: cover; border-radius: 50%; margin-bottom: 15px; border: 2px solid var(--card-border);">
+        <h5 class="text-white fw-bold">Waduh, datanya belum ada nih!</h5>
+        <p class="text-muted small">Tunggu update selanjutnya ya sambil nunggu membernya dirilis.</p>
+      </div>
+    ` : filteredMembers.map(m => `
       <div class="col">
         <div class="card overflow-hidden h-100">
-          <img src="${m.img}" class="w-100 member-img">
+          <img src="${m.img}" class="w-100 member-img" style="height: 240px; object-fit: cover;">
           <div class="p-3">
-            <span class="badge bg-danger mb-1">${m.team}</span>
+            <!-- Badge Generasi & Team Muncul Bersamaan -->
+            <div class="d-flex flex-wrap gap-1 mb-1">
+              <span class="badge bg-danger">${m.generation || 'Trainee'}</span>
+              <span class="badge bg-secondary">${m.team || 'JKT48'}</span>
+            </div>
             <h5 class="fw-bold mt-1">${escapeHTML(m.stageName)}</h5>
             <small class="text-muted">${escapeHTML(m.fullName)}</small>
           </div>
@@ -761,12 +772,11 @@ function getMemberHTML() {
   </div>`;
 }
 
-window.filterMember = function(teamName) {
-  activeMemberFilter = teamName;
+window.filterMemberByGen = function(genName) {
+  activeGenerationFilter = genName;
   const container = document.getElementById("main-content");
   container.innerHTML = getMemberHTML();
 };
-
 // --- HALAMAN PROFIL SAYA ---
 function getProfileHTML() {
   const u = currentUserData || {};
