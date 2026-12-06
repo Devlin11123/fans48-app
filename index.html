@@ -13,9 +13,10 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body class="bg-dark text-white">
 
-<nav class="navbar navbar-expand-lg sticky-top">
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
 <div class="container">
 
 <a class="navbar-brand fs-4" href="#" onclick="window.renderPage('home')">
@@ -23,70 +24,47 @@
 Fans<span>48</span>
 </a>
 
-<button class="navbar-toggler border-0 text-white"
-data-bs-toggle="collapse"
-data-bs-target="#navbarNav"> <i class="fa-solid fa-bars"></i> </button>
+<button class="navbar-toggler border-0 text-white" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+  <i class="fa-solid fa-bars"></i>
+</button>
 
 <div class="collapse navbar-collapse" id="navbarNav">
-
 <ul class="navbar-nav me-auto gap-2 mt-2 mt-lg-0">
-
-<li class="nav-item">
-<a class="nav-link active" id="nav-home"
-href="#" onclick="window.renderPage('home')">
-<i class="fa-solid fa-house me-1"></i>
-Home
-</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" id="nav-theater"
-href="#" onclick="window.renderPage('theater')">
-<i class="fa-solid fa-building-columns me-1"></i>
-Live Theater
-</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" id="nav-member-live"
-href="#" onclick="window.renderPage('memberLive')">
-<i class="fa-solid fa-tower-broadcast me-1"></i>
-Live Member
-</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" id="nav-member"
-href="#" onclick="window.renderPage('member')">
-<i class="fa-solid fa-users me-1"></i>
-Member
-</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" id="nav-topup"
-href="#" onclick="window.renderPage('topup')">
-<i class="fa-solid fa-coins me-1 text-warning"></i>
-Top Up Cash
-</a>
-</li>
-
-<li class="nav-item d-none" id="nav-admin-item">
-<a class="nav-link text-danger fw-bold"
-id="nav-admin"
-href="#" onclick="window.renderPage('admin')">
-<i class="fa-solid fa-user-shield me-1"></i>
-Admin Panel
-</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" id="nav-settings" href="#" onclick="window.renderPage('settings')">
-<i class="fa-solid fa-gear me-1"></i>
-Settings
-</a>
-</li>
-
+  <li class="nav-item">
+    <a class="nav-link active" id="nav-home" href="#" onclick="window.renderPage('home')">
+      <i class="fa-solid fa-house me-1"></i> Home
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" id="nav-theater" href="#" onclick="window.renderPage('theater')">
+      <i class="fa-solid fa-building-columns me-1"></i> Live Theater
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" id="nav-member-live" href="#" onclick="window.renderPage('memberLive')">
+      <i class="fa-solid fa-tower-broadcast me-1"></i> Live Member
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" id="nav-member" href="#" onclick="window.renderPage('member')">
+      <i class="fa-solid fa-users me-1"></i> Member
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" id="nav-topup" href="#" onclick="window.renderPage('topup')">
+      <i class="fa-solid fa-coins me-1 text-warning"></i> Top Up Cash
+    </a>
+  </li>
+  <li class="nav-item d-none" id="nav-admin-item">
+    <a class="nav-link text-danger fw-bold" id="nav-admin" href="#" onclick="window.renderPage('admin')">
+      <i class="fa-solid fa-user-shield me-1"></i> Admin Panel
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" id="nav-settings" href="#" onclick="window.renderPage('settings')">
+      <i class="fa-solid fa-gear me-1"></i> Settings
+    </a>
+  </li>
 </ul>
 
 <div class="d-flex align-items-center gap-3 mt-3 mt-lg-0" id="userArea">
@@ -99,7 +77,8 @@ Settings
 </div>
 </nav>
 
-<div class="container my-4" id="main-content"></div>
+<!-- Konten Utama Website -->
+<div class="container py-5 mt-4" id="main-content"></div>
 
 <!-- AUTH MODAL -->
 <div class="modal fade" id="authModal" tabindex="-1">
@@ -108,115 +87,105 @@ Settings
 
 <div class="modal-header border-0">
 <h5 class="modal-title fw-bold" id="authTitle">
-<i class="fa-solid fa-right-to-bracket text-danger me-2"></i>
-Login Akun
+<i class="fa-solid fa-right-to-bracket text-danger me-2"></i> Login Akun
 </h5>
 <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
 </div>
 
 <div class="modal-body">
-
 <form id="loginForm">
-<div class="mb-3">
-<label>Email</label>
-<input id="loginEmail" type="email" class="form-control" placeholder="nama@email.com" required>
-</div>
-
-<div class="mb-3">
-<label>Password</label>
-<input id="loginPassword" type="password" class="form-control" required>
-</div>
-
-<button type="submit" class="btn btn-danger w-100 fw-bold">Masuk</button>
-
-<div class="text-center mt-3">
-<small class="text-muted">
-Belum punya akun?
-<a href="#" onclick="window.toggleAuth('register')" class="text-warning fw-bold">Daftar sekarang</a>
-</small>
-</div>
+  <div class="mb-3">
+    <label>Email</label>
+    <input id="loginEmail" type="email" class="form-control" placeholder="nama@email.com" required>
+  </div>
+  <div class="mb-3">
+    <label>Password</label>
+    <input id="loginPassword" type="password" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-danger w-100 fw-bold">Masuk</button>
+  <div class="text-center mt-3">
+    <small class="text-muted">
+      Belum punya akun? <a href="#" onclick="window.toggleAuth('register')" class="text-warning fw-bold">Daftar sekarang</a>
+    </small>
+  </div>
 </form>
 
 <form id="registerForm" class="d-none">
-
-<div class="mb-3">
-<label>Nama Lengkap</label>
-<input id="regName" class="form-control" required>
-</div>
-
-<div class="mb-3">
-<label>Username</label>
-<input id="regUsername" class="form-control" placeholder="contoh: wota48" required>
-</div>
-
-<div class="mb-3">
-<label>Email</label>
-<input id="regEmail" type="email" class="form-control" required>
-</div>
-
-<div class="mb-3">
-<label>Password</label>
-<input id="regPassword" type="password" class="form-control" required>
-</div>
-
-<button type="submit" class="btn btn-warning text-dark w-100 fw-bold">Buat Akun</button>
-
-<div class="text-center mt-3">
-<small class="text-muted">
-Sudah punya akun?
-<a href="#" onclick="window.toggleAuth('login')" class="text-danger fw-bold">Login</a>
-</small>
-</div>
-
+  <div class="mb-3">
+    <label>Nama Lengkap</label>
+    <input id="regName" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Username</label>
+    <input id="regUsername" class="form-control" placeholder="contoh: wota48" required>
+  </div>
+  <div class="mb-3">
+    <label>Email</label>
+    <input id="regEmail" type="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Password</label>
+    <input id="regPassword" type="password" class="form-control" required>
+  </div>
+  <button type="submit" class="btn btn-warning text-dark w-100 fw-bold">Buat Akun</button>
+  <div class="text-center mt-3">
+    <small class="text-muted">
+      Sudah punya akun? <a href="#" onclick="window.toggleAuth('login')" class="text-danger fw-bold">Login</a>
+    </small>
+  </div>
 </form>
-
 </div>
+
 </div>
 </div>
 </div>
 
 <!-- PLAYER MODAL -->
-<div class="modal-body bg-dark text-white">
-  <h5 id="playerTitle" class="fw-bold mb-3">Judul Stream</h5>
-  
-  <!-- 1. Iframe untuk YouTube -->
-  <iframe id="streamIframe" class="w-100 rounded d-none" style="height: 450px; border: none;" allowfullscreen></iframe>
+<div class="modal fade" id="playerModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content overflow-hidden bg-dark text-white border-secondary">
+      
+      <div class="modal-header border-bottom border-secondary">
+        <h5 class="modal-title fw-bold" id="playerTitle">Judul Stream</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="window.closePlayer()"></button>
+      </div>
 
-  <!-- 2. Video Player HTML5 untuk HLS (.m3u8) / IDN Live -->
-  <video id="hlsVideoPlayer" class="w-100 rounded d-none" controls autoplay style="height: 450px; background: #000;"></video>
+      <div class="modal-body p-0">
+        <div class="row g-0">
+          <!-- Kolom Kiri: Video (YouTube / HLS) -->
+          <div class="col-lg-8 bg-black d-flex align-items-center justify-content-center" style="min-height: 450px;">
+            <div class="w-100 h-100 position-relative" style="min-height: 450px;">
+              <iframe id="streamIframe" class="w-100 h-100 position-absolute top-0 start-0 d-none" style="border: none; min-height: 450px;" allowfullscreen allow="autoplay"></iframe>
+              <video id="hlsVideoPlayer" class="w-100 h-100 position-absolute top-0 start-0 d-none" controls autoplay style="object-fit: contain; background: #000; min-height: 450px;"></video>
+            </div>
+          </div>
 
-  <!-- Kotak Chat -->
-  <div id="chatContainer" class="mt-3" style="max-height: 150px; overflow-y: auto;"></div>
+          <!-- Kolom Kanan: Live Chat -->
+          <div class="col-lg-4 bg-dark d-flex flex-column border-start border-secondary" style="height: 450px;">
+            <div class="p-3 border-bottom border-secondary bg-dark text-white fw-bold">
+              <i class="fa-solid fa-comments text-danger me-2"></i>Live Chat
+            </div>
+            <div id="chatContainer" class="flex-grow-1 p-3 overflow-auto text-white small" style="background: #121212;">
+              <div class="text-muted small">Menghubungkan ke server obrolan...</div>
+            </div>
+            <form onsubmit="window.sendMessage(event)" class="p-2 border-top border-secondary bg-dark d-flex gap-2">
+              <input id="chatInput" class="form-control form-control-sm bg-black text-white border-secondary" placeholder="Kirim pesan..." autocomplete="off">
+              <button type="submit" class="btn btn-danger btn-sm fw-bold px-3"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </div>
 
-<div class="col-lg-4">
-<div class="p-2 bg-dark border-bottom text-white">
-<i class="fa-solid fa-comments text-danger me-2"></i>Live Chat
-</div>
-
-<div class="chat-box p-3" id="chatContainer"></div>
-
-<form class="p-2 bg-dark d-flex gap-2" onsubmit="window.sendMessage(event)">
-<input id="chatInput" class="form-control" placeholder="Tulis pesan..." required>
-<button class="btn btn-danger"><i class="fa-solid fa-paper-plane"></i></button>
-</form>
-</div>
-
-</div>
-</div>
-</div>
-</div>
-</div>
-  
-<!-- === MODAL QRIS & KONFIRMASI TOP UP === -->
+<!-- MODAL QRIS -->
 <div id="qrisModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; justify-content: center; align-items: center;">
   <div class="modal-content" style="padding: 20px; border-radius: 12px; max-width: 350px; width: 90%; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
     <h3 style="margin-top: 0;">Pembayaran QRIS</h3>
     <p class="text-muted" style="font-size: 14px; margin-bottom: 15px;">Scan kode QRIS di bawah ini untuk melakukan pembayaran top up:</p>
-
-    <!-- GANTI 'URL_GAMBAR_QRIS_LU.png' DENGAN LINK/PATH GAMBAR QRIS LU -->
     <img id="qrisImage" src="URL_GAMBAR_QRIS_LU.png" alt="QRIS Code" style="width: 100%; max-width: 250px; height: auto; border-radius: 8px; border: 1px solid var(--card-border); padding: 5px;">
-
     <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center;">
       <button onclick="window.tutupQrisModal()" style="padding: 10px 16px; background: #6c757d; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Batal</button>
       <button onclick="window.prosesKonfirmasiTopUp()" style="padding: 10px 16px; background: #28a745; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Konfirmasi Top Up</button>
@@ -224,66 +193,10 @@ Sudah punya akun?
   </div>
 </div>
 
+<!-- Scripts -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
-<body class="bg-dark text-white">
-
-    <!-- 1. Navbar di atas -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">...</nav>
-
-    <!-- 2. Kontainer tempat halaman berubah-ubah -->
-    <div id="main-content" class="container py-5 mt-4">
-        <!-- Halaman Home / Live Member / Theater dirender di sini oleh app.js -->
-    </div>
-
-    <!-- 3. MODAL LAINNYA (Misal: Auth Modal, QRIS Modal) -->
-    <div class="modal fade" id="authModal" tabindex="-1">...</div>
-
-    <!-- 4. PLAYER MODAL HARUS BERADA DI SINI (Di luar main-content, tepat sebelum </body>) -->
-    <div class="modal fade" id="playerModal" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-xl modal-dialog-centered">
-        <div class="modal-content overflow-hidden bg-dark text-white border-secondary">
-          
-          <div class="modal-header border-bottom border-secondary">
-            <h5 class="modal-title fw-bold" id="playerTitle">Judul Stream</h5>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="window.closePlayer()"></button>
-          </div>
-
-          <div class="modal-body p-0">
-            <div class="row g-0">
-              <!-- Kolom Kiri: Video (YouTube / HLS) -->
-              <div class="col-lg-8 bg-black d-flex align-items-center justify-content-center" style="min-height: 450px;">
-                <div class="w-100 h-100 position-relative" style="min-height: 450px;">
-                  <iframe id="streamIframe" class="w-100 h-100 position-absolute top-0 start-0 d-none" style="border: none; min-height: 450px;" allowfullscreen allow="autoplay"></iframe>
-                  <video id="hlsVideoPlayer" class="w-100 h-100 position-absolute top-0 start-0 d-none" controls autoplay style="object-fit: contain; background: #000; min-height: 450px;"></video>
-                </div>
-              </div>
-
-              <!-- Kolom Kanan: Live Chat -->
-              <div class="col-lg-4 bg-dark d-flex flex-column border-start border-secondary" style="height: 450px;">
-                <div class="p-3 border-bottom border-secondary bg-dark text-white fw-bold">
-                  <i class="fa-solid fa-comments text-danger me-2"></i>Live Chat
-                </div>
-                <div id="chatContainer" class="flex-grow-1 p-3 overflow-auto text-white small" style="background: #121212;">
-                  <div class="text-muted small">Menghubungkan ke server obrolan...</div>
-                </div>
-                <form onsubmit="window.sendMessage(event)" class="p-2 border-top border-secondary bg-dark d-flex gap-2">
-                  <input id="chatInput" class="form-control form-control-sm bg-black text-white border-secondary" placeholder="Kirim pesan..." autocomplete="off">
-                  <button type="submit" class="btn btn-danger btn-sm fw-bold px-3"><i class="fa-solid fa-paper-plane"></i></button>
-                </form>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-    <!-- /BATAS AKHIR PLAYER MODAL -->
-
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 <script type="module" src="js/app.js"></script>
 
-<!-- Library HLS.js untuk memutar video .m3u8 -->
-<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-  
 </body>
 </html>
