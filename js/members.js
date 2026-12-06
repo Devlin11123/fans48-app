@@ -1,6 +1,6 @@
 export const members = [
   // --- TEAM DREAM ---
-  { stageName: "Delynn", fullName: "Adeline Wijaya", team: "Team Dream", gen: "12", img: "https://cdn.idn.media/idnaccount/avatar/500/59da93bbc2b0f06fa8a98329a93f1348.webp" },
+  { stageName: "Delynn", fullName: "Adeline Wijaya", team: "Team Dream", gen: "Gen 12", img: "https://cdn.idn.media/idnaccount/avatar/500/59da93bbc2b0f06fa8a98329a93f1348.webp" },
   { stageName: "Olla", fullName: "Febriola Sinambela", team: "Team Dream", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKfjes3aMvuctNeZdmvl_m6kxG0FlISltS83Zek1FHmA&s=10" },
   { stageName: "Freya", fullName: "Freya Jayawardana", team: "Team Dream", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZQFdSDnEOBozh6t65EEcCVnxRFAbccnX_RxldqCvP4Q&s=10" },
   { stageName: "Ella", fullName: "Gabriela Abigail", team: "Team Dream", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOkzOjpxHES6s0eZV9h4gUZO_Zpapo-k8C92ZxUsg5MA&s=10" },
