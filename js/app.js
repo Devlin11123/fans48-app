@@ -727,9 +727,8 @@ window.prosesKonfirmasiTopUp = async function() {
 function getMemberHTML() {
   const filteredMembers = activeGenerationFilter === "All" 
     ? members 
-    : members.filter(m => m.generation === activeGenerationFilter);
+    : members.filter(m => m.generations === activeGenerationFilter); // pakai .generations
 
-  // Daftar generasi dari All, Gen 1 sampai Gen 14
   const generations = ["All", "Gen 1", "Gen 2", "Gen 3", "Gen 4", "Gen 5", "Gen 6", "Gen 7", "Gen 8", "Gen 9", "Gen 10", "Gen 11", "Gen 12", "Gen 13", "Gen 14"];
 
   return `
@@ -738,7 +737,6 @@ function getMemberHTML() {
     <small class="text-muted">Pilih generasi member yang ingin kamu lihat</small>
   </div>
 
-  <!-- Filter Menu Generasi (Gen 1 - 14) -->
   <div class="d-flex flex-wrap gap-2 mb-4" id="generationFilterContainer">
     ${generations.map(gen => `
       <button class="btn ${activeGenerationFilter === gen ? 'btn-danger fw-bold' : 'btn-outline-secondary'} btn-sm" onclick="window.filterMemberByGen('${gen}')">
@@ -759,9 +757,8 @@ function getMemberHTML() {
         <div class="card overflow-hidden h-100">
           <img src="${m.img}" class="w-100 member-img" style="height: 240px; object-fit: cover;">
           <div class="p-3">
-            <!-- Badge Generasi & Team Muncul Bersamaan -->
             <div class="d-flex flex-wrap gap-1 mb-1">
-              <span class="badge bg-danger">${m.generation || 'Trainee'}</span>
+              <span class="badge bg-danger">${m.generations || 'Trainee'}</span>
               <span class="badge bg-secondary">${m.team || 'JKT48'}</span>
             </div>
             <h5 class="fw-bold mt-1">${escapeHTML(m.stageName)}</h5>
