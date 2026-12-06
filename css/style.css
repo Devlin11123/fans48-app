@@ -136,6 +136,10 @@ body.light-mode .chat-box {
     transform: translateY(0);
 }
 
+#main-content {
+    padding-top: 80px !important; /* Memberikan jarak agar tidak tertutup navbar fixed */
+}
+
 #main-content.page-hidden {
     opacity: 0;
     transform: translateY(12px);
