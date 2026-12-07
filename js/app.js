@@ -726,25 +726,58 @@ window.prosesKonfirmasiTopUp = async function() {
 
 // --- HALAMAN MEMBER DENGAN URUTAN BADGE: TEAM DULU, BARU GEN ---
 function getMemberHTML() {
-  const filteredMembers = activeGenerationFilter === "All" 
-    ? members 
-    : members.filter(m => m.generations === activeGenerationFilter);
+  let filteredMembers = members;
+  
+  if (activeTeamFilter !== "All") {
+    filteredMembers = filteredMembers.filter(m => m.team === activeTeamFilter);
+  }
+  
+  if (activeGenerationFilter !== "All") {
+    filteredMembers = filteredMembers.filter(m => m.generations === activeGenerationFilter);
+  }
 
+  const teams = ["All", "Team Dream", "Team Passion", "Team Love", "Trainee"];
   const generations = ["All", "Gen 1", "Gen 2", "Gen 3", "Gen 4", "Gen 5", "Gen 6", "Gen 7", "Gen 8", "Gen 9", "Gen 10", "Gen 11", "Gen 12", "Gen 13", "Gen 14"];
 
   return `
-  <div class="section-title">
+  <div class="section-title mb-3">
     <h3 class="fw-bold"><i class="fa-solid fa-users text-danger me-2"></i>JKT48 Member</h3>
-    <small class="text-muted">Pilih generasi member yang ingin kamu lihat</small>
+    <small class="text-muted">Pilih tim dan generasi member</small>
   </div>
 
-  <!-- Filter Menu Generasi -->
-  <div class="d-flex flex-wrap gap-2 mb-4" id="generationFilterContainer">
-    ${generations.map(gen => `
-      <button class="btn ${activeGenerationFilter === gen ? 'btn-danger fw-bold' : 'btn-outline-secondary'} btn-sm" onclick="window.filterMemberByGen('${gen}')">
-        ${gen === 'All' ? 'Semua' : gen}
+  <!-- DROPDOWN FILTER SECTION (Kecil, Rounded, Estetik) -->
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <!-- Dropdown Filter Team -->
+    <div class="dropdown">
+      <button class="btn btn-outline-secondary btn-sm dropdown-toggle rounded-pill px-3 py-2 bg-dark text-white border-secondary" type="button" data-bs-toggle="dropdown">
+        <i class="fa-solid fa-people-group text-danger me-1"></i> Tim: <b>${activeTeamFilter === 'All' ? 'Semua Team' : activeTeamFilter}</b>
       </button>
-    `).join("")}
+      <ul class="dropdown-menu dropdown-menu-dark shadow rounded-4 p-2 border-secondary" style="font-size: 13px;">
+        ${teams.map(team => `
+          <li>
+            <a class="dropdown-item rounded-3 ${activeTeamFilter === team ? 'active bg-danger text-white' : ''}" href="#" onclick="window.filterMemberByTeam('${team}')">
+              ${team === 'All' ? 'Semua Team' : team}
+            </a>
+          </li>
+        `).join("")}
+      </ul>
+    </div>
+
+    <!-- Dropdown Filter Generasi -->
+    <div class="dropdown">
+      <button class="btn btn-outline-secondary btn-sm dropdown-toggle rounded-pill px-3 py-2 bg-dark text-white border-secondary" type="button" data-bs-toggle="dropdown">
+        <i class="fa-solid fa-layer-group text-warning me-1"></i> Generasi: <b>${activeGenerationFilter === 'All' ? 'Semua Gen' : activeGenerationFilter}</b>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-dark shadow rounded-4 p-2 border-secondary" style="font-size: 13px; max-height: 250px; overflow-y: auto;">
+        ${generations.map(gen => `
+          <li>
+            <a class="dropdown-item rounded-3 ${activeGenerationFilter === gen ? 'active bg-danger text-white' : ''}" href="#" onclick="window.filterMemberByGen('${gen}')">
+              ${gen === 'All' ? 'Semua Gen' : gen}
+            </a>
+          </li>
+        `).join("")}
+      </ul>
+    </div>
   </div>
 
   <div class="row g-4" style="min-height: 400px; display: flex; align-items: ${filteredMembers.length === 0 ? 'center' : 'stretch'}; justify-content: center;">
@@ -753,7 +786,7 @@ function getMemberHTML() {
       <div class="col-12 text-center py-5 d-flex flex-column align-items-center justify-content-center">
         <img src="https://media.giphy.com/media/3ohs7KivF6cFyPaeDm/giphy.gif" 
              alt="Kucing Pusing" 
-             style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin-bottom: 20px; border: 3px solid var(--card-border);">
+             style="width: 140px; height: 140px; object-fit: cover; border-radius: 50%; margin-bottom: 20px; border: 3px solid var(--card-border);">
         <h4 class="text-white fw-bold mb-2">Waduh, Datanya Belum Ada Nih!</h4>
         <p class="text-muted small">Tunggu update selanjutnya ya sambil nunggu membernya dirilis.</p>
       </div>
@@ -762,7 +795,6 @@ function getMemberHTML() {
         <div class="card overflow-hidden h-100">
           <img src="${m.img}" class="w-100 member-img" style="height: 240px; object-fit: cover;">
           <div class="p-3">
-            <!-- URUTAN BADGE: TEAM DULU, BARU GEN -->
             <div class="d-flex flex-wrap gap-1 mb-1">
               <span class="badge bg-danger">${m.team || 'JKT48'}</span>
               <span class="badge bg-secondary">${m.generations || 'Trainee'}</span>
@@ -775,17 +807,20 @@ function getMemberHTML() {
   </div>`;
 }
 
+// Fungsi Filter Team
+window.filterMemberByTeam = function(teamName) {
+  activeTeamFilter = teamName;
+  const container = document.getElementById("main-content");
+  container.innerHTML = getMemberHTML();
+};
+
+// Fungsi Filter Generasi
 window.filterMemberByGen = function(genName) {
   activeGenerationFilter = genName;
   const container = document.getElementById("main-content");
   container.innerHTML = getMemberHTML();
 };
 
-window.filterMemberByGen = function(genName) {
-  activeGenerationFilter = genName;
-  const container = document.getElementById("main-content");
-  container.innerHTML = getMemberHTML();
-};
 // --- HALAMAN PROFIL SAYA ---
 function getProfileHTML() {
   const u = currentUserData || {};
