@@ -32,6 +32,7 @@ let currentPage = "home";
 let activeChatUnsubscribe = null;
 let activeShowId = null;
 let activeMemberFilter = "All";
+let activeGenerationFilter = "All";
 let selectedTopupAmount = 0;
 let hlsInstance = null;
 
