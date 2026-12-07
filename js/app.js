@@ -1000,7 +1000,12 @@ window.setFontColor = function(color) {
 };
 
 function applySettings() {
-  document.body.classList.toggle("light-mode", settings.theme === "light");
+  if (settings.theme === "light") {
+    document.body.classList.add("light-mode");
+  } else {
+    document.body.classList.remove("light-mode");
+  }
+
   let finalColor = settings.fontColor;
   if (settings.theme === "light" && (finalColor === "#f1f1f1" || finalColor === "#ffffff")) {
     finalColor = "#171717";
