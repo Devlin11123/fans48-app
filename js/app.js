@@ -764,8 +764,8 @@ function getMemberHTML() {
           <div class="p-3">
             <!-- URUTAN BADGE: TEAM DULU, BARU GEN -->
             <div class="d-flex flex-wrap gap-1 mb-1">
-              <span class="badge bg-secondary">${m.team || 'JKT48'}</span>
-              <span class="badge bg-danger">${m.generations || 'Trainee'}</span>
+              <span class="badge bg-danger">${m.team || 'JKT48'}</span>
+              <span class="badge bg-secondary">${m.generations || 'Trainee'}</span>
             </div>
             <h5 class="fw-bold mt-1">${escapeHTML(m.stageName)}</h5>
             <small class="text-muted">${escapeHTML(m.fullName)}</small>
