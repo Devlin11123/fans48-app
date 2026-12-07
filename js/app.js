@@ -742,18 +742,18 @@ function getMemberHTML() {
 
   return `
   <div class="section-title mb-3">
-    <h3 class="fw-bold"><i class="fa-solid fa-users text-danger me-2"></i>JKT48 Member</h3>
+    <h3 class="fw-bold" style="color: var(--text-color) !important;"><i class="fa-solid fa-users text-danger me-2"></i>JKT48 Member</h3>
     <small class="text-muted">Pilih tim dan generasi member</small>
   </div>
 
-  <!-- DROPDOWN FILTER SECTION (Kecil, Rounded, Estetik) -->
+  <!-- DROPDOWN FILTER SECTION (Adaptif mengikuti Theme Mode) -->
   <div class="d-flex flex-wrap gap-2 mb-4">
     <!-- Dropdown Filter Team -->
     <div class="dropdown">
-      <button class="btn btn-outline-secondary btn-sm dropdown-toggle rounded-pill px-3 py-2 bg-dark text-white border-secondary" type="button" data-bs-toggle="dropdown">
+      <button class="btn btn-outline-secondary btn-sm dropdown-toggle rounded-pill px-3 py-2 shadow-sm" type="button" data-bs-toggle="dropdown" style="color: var(--text-color); border-color: var(--card-border);">
         <i class="fa-solid fa-people-group text-danger me-1"></i> Tim: <b>${activeTeamFilter === 'All' ? 'Semua Team' : activeTeamFilter}</b>
       </button>
-      <ul class="dropdown-menu dropdown-menu-dark shadow rounded-4 p-2 border-secondary" style="font-size: 13px;">
+      <ul class="dropdown-menu shadow rounded-4 p-2 border-secondary" style="font-size: 13px;">
         ${teams.map(team => `
           <li>
             <a class="dropdown-item rounded-3 ${activeTeamFilter === team ? 'active bg-danger text-white' : ''}" href="#" onclick="window.filterMemberByTeam('${team}')">
@@ -766,10 +766,10 @@ function getMemberHTML() {
 
     <!-- Dropdown Filter Generasi -->
     <div class="dropdown">
-      <button class="btn btn-outline-secondary btn-sm dropdown-toggle rounded-pill px-3 py-2 bg-dark text-white border-secondary" type="button" data-bs-toggle="dropdown">
+      <button class="btn btn-outline-secondary btn-sm dropdown-toggle rounded-pill px-3 py-2 shadow-sm" type="button" data-bs-toggle="dropdown" style="color: var(--text-color); border-color: var(--card-border);">
         <i class="fa-solid fa-layer-group text-warning me-1"></i> Generasi: <b>${activeGenerationFilter === 'All' ? 'Semua Gen' : activeGenerationFilter}</b>
       </button>
-      <ul class="dropdown-menu dropdown-menu-dark shadow rounded-4 p-2 border-secondary" style="font-size: 13px; max-height: 250px; overflow-y: auto;">
+      <ul class="dropdown-menu shadow rounded-4 p-2 border-secondary" style="font-size: 13px; max-height: 250px; overflow-y: auto;">
         ${generations.map(gen => `
           <li>
             <a class="dropdown-item rounded-3 ${activeGenerationFilter === gen ? 'active bg-danger text-white' : ''}" href="#" onclick="window.filterMemberByGen('${gen}')">
@@ -788,7 +788,7 @@ function getMemberHTML() {
         <img src="https://media.giphy.com/media/3ohs7KivF6cFyPaeDm/giphy.gif" 
              alt="Kucing Pusing" 
              style="width: 140px; height: 140px; object-fit: cover; border-radius: 50%; margin-bottom: 20px; border: 3px solid var(--card-border);">
-        <h4 class="text-white fw-bold mb-2">Waduh, Datanya Belum Ada Nih!</h4>
+        <h4 class="fw-bold mb-2" style="color: var(--text-color);">Waduh, Datanya Belum Ada Nih!</h4>
         <p class="text-muted small">Tunggu update selanjutnya ya sambil nunggu membernya dirilis.</p>
       </div>
     ` : filteredMembers.map(m => `
@@ -797,10 +797,10 @@ function getMemberHTML() {
           <img src="${m.img}" class="w-100 member-img" style="height: 240px; object-fit: cover;">
           <div class="p-3">
             <div class="d-flex flex-wrap gap-1 mb-1">
-              <span class="badge bg-danger">${m.team || 'JKT48'}</span>
-              <span class="badge bg-secondary">${m.generations || 'Trainee'}</span>
+              <span class="badge bg-secondary">${m.team || 'JKT48'}</span>
+              <span class="badge bg-danger">${m.generations || 'Trainee'}</span>
             </div>
-            <h5 class="fw-bold mt-1">${escapeHTML(m.stageName)}</h5>
+            <h5 class="fw-bold mt-1" style="color: var(--text-color);">${escapeHTML(m.stageName)}</h5>
             <small class="text-muted">${escapeHTML(m.fullName)}</small>
           </div>
         </div>
@@ -808,14 +808,12 @@ function getMemberHTML() {
   </div>`;
 }
 
-// Fungsi Filter Team
 window.filterMemberByTeam = function(teamName) {
   activeTeamFilter = teamName;
   const container = document.getElementById("main-content");
   container.innerHTML = getMemberHTML();
 };
 
-// Fungsi Filter Generasi
 window.filterMemberByGen = function(genName) {
   activeGenerationFilter = genName;
   const container = document.getElementById("main-content");
